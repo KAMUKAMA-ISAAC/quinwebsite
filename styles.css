@@ -28,3 +28,9 @@
 /* Order enquiry contact preference */
 #emailField[hidden]{display:none}
 #contactMethod{cursor:pointer}
+
+/* Dedicated same-tab destinations: keep only the active page visible. */
+main>section[hidden]{display:none!important}
+body{min-height:100vh}
+.header{position:relative}
+@media(max-width:650px){.nav a{padding:5px 0}.header-cta{white-space:nowrap}}
