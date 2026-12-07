@@ -144,3 +144,37 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
     line-height:1.35;
   }
 }
+
+
+/* Make social channels unmistakable, inviting gallery actions */
+.gallery-social{align-items:flex-start;gap:14px}
+.gallery-social>span{
+  color:#76564d;
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.social-icons{gap:13px}
+.social-icons a{
+  width:58px;
+  height:58px;
+  color:#fffaf4;
+  background:#765047;
+  border:1px solid #765047;
+  box-shadow:0 5px 14px rgba(55,32,25,.16);
+  position:relative;
+}
+.social-icons a:first-child{background:#9a625c;border-color:#9a625c}
+.social-icons a:last-child{background:#2b1917;border-color:#2b1917}
+.social-icons a:hover{
+  color:#2b1917;
+  background:#ead8cd;
+  border-color:#b98f80;
+  box-shadow:0 8px 20px rgba(55,32,25,.2);
+  transform:translateY(-4px) scale(1.04);
+}
+.social-icons svg{width:25px;height:25px}
+@media(max-width:750px){
+  .gallery-social{margin-top:27px}
+  .social-icons{gap:12px}
+  .social-icons a{width:56px;height:56px}
+}
