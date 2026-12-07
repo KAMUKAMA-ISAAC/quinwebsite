@@ -331,9 +331,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 @keyframes gallery-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gallery-showcase-foot a{font-weight:700}
 .founder-story{padding:100px 7%;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(35px,7vw,100px);align-items:start;background:#fbf6ef}
-.founder-portrait-placeholder{min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(145deg,#eadbd1,#d9c0b3);border:1px solid #d4b9ac;color:#5d4038;position:sticky;top:25px}
-.founder-portrait-placeholder>span,.founder-portrait-placeholder>small{font-size:8px;letter-spacing:.22em}
-.founder-portrait-placeholder>strong{font:500 clamp(35px,4vw,54px)/1.08 "Playfair Display",serif;margin:25px 0}
+.founder-portrait{display:block;width:100%;height:auto;position:sticky;top:25px}
 .founder-copy{max-width:760px}
 .founder-copy h2{font:500 clamp(39px,4.5vw,60px)/1.08 "Playfair Display",serif;letter-spacing:-.04em;margin:18px 0}
 .founder-copy h3{font:italic 25px "Playfair Display",serif;color:#9a6d61;margin:28px 0 15px}
@@ -353,7 +351,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .gallery-all figcaption{padding:12px 13px 15px;font:italic 15px "Playfair Display",serif;color:#76564d}
 @media(max-width:750px){
  .founder-story{grid-template-columns:1fr;padding:70px 6%;gap:32px}
- .founder-portrait-placeholder{min-height:330px;position:relative;top:auto}
+ .founder-portrait{position:static}
  .founder-facts{gap:8px}
  .founder-facts strong{font-size:29px}
  .founder-facts span{font-size:6.5px}
