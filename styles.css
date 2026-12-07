@@ -320,14 +320,15 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 }
 
 /* Homepage gallery: elegant five-second slideshow */
-.gallery-slideshow{height:clamp(300px,48vw,590px);max-height:590px;position:relative;overflow:hidden;background:#e7d8cf;box-shadow:0 16px 38px rgba(54,35,28,.09)}
-.gallery-slideshow>img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1);transition:opacity .55s ease,transform 1.2s ease}
+.gallery-slideshow{height:clamp(300px,48vw,590px);max-height:590px;position:relative;overflow:hidden;background:#2b1917;box-shadow:0 16px 38px rgba(54,35,28,.09)}
+.gallery-slideshow>img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;transform:scale(1);transition:opacity .55s ease,transform 1.2s ease}
 .gallery-slideshow>img.is-changing{opacity:.18;transform:scale(1.015)}
 .gallery-slide-caption{position:absolute;left:clamp(18px,4vw,48px);right:20px;bottom:clamp(18px,4vw,42px);z-index:1;color:#fffaf4;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .gallery-slide-caption span{font-size:9px;letter-spacing:.2em}
 .gallery-slide-caption p{font:italic clamp(22px,3vw,36px) "Playfair Display",serif;margin:9px 0 0}
 .gallery-slide-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3)}
-.gallery-slide-progress span{display:block;height:100%;width:100%;background:#f7e9dc;transform-origin:left;animation:gallery-progress 5s linear infinite}
+.gallery-slide-progress span{display:block;height:100%;width:100%;background:#f7e9dc;transform-origin:left;transform:scaleX(0)}
+.gallery-slideshow.is-playing .gallery-slide-progress span{animation:gallery-progress 5s linear infinite}
 @keyframes gallery-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gallery-showcase-foot a{font-weight:700}
 .founder-story{padding:100px 7%;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(35px,7vw,100px);align-items:start;background:#fbf6ef}
@@ -359,4 +360,4 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
  .gallery-all{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .gallery-all figcaption{font-size:13px;padding:10px}
 }
-@media(prefers-reduced-motion:reduce){.gallery-slideshow>img,.gallery-slide-progress span{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.gallery-slideshow>img,.gallery-slideshow.is-playing .gallery-slide-progress span{transition:none;animation:none}}

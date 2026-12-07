@@ -28,31 +28,97 @@ function renderUsdPrices(){if(!usdToUgx)return;document.querySelectorAll(".usd-e
 async function updateExchangeRate(){if(!rateLabel)return;try{const response=await fetch(RATE_URL,{cache:"no-store"});if(!response.ok)throw new Error("Rate service unavailable");const data=await response.json();const rate=Number(data?.rates?.UGX);if(data?.result!=="success"||!Number.isFinite(rate)||rate<=0)throw new Error("Invalid rate");usdToUgx=rate;renderUsdPrices();const updated=data.time_last_update_utc?new Date(data.time_last_update_utc):new Date();rateLabel.textContent="Indicative rate: 1 USD = UGX "+money.format(rate)+" · Updated "+updated.toLocaleString();}catch(error){rateLabel.textContent="Live USD conversion is temporarily unavailable. UGX prices remain unchanged.";document.querySelectorAll(".usd-equivalent").forEach(node=>node.textContent="USD rate unavailable");}}
 updateExchangeRate();
 
-// PASTRY QUIN homepage gallery: one image, changing every five seconds.
-const gallerySlides=[
- {src:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1600&q=88",alt:"Elegant celebration cake",caption:"Made for the moments that matter"},
- {src:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=88",alt:"Beautifully finished celebration cake",caption:"The finishing touch"},
- {src:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1600&q=88",alt:"Delicate patisserie creation",caption:"A little sweetness"},
- {src:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1600&q=88",alt:"Cake made for sharing",caption:"Worth gathering around"},
- {src:"https://images.unsplash.com/photo-1557979619-445218f326b9?auto=format&fit=crop&w=1600&q=88",alt:"Decorated cake",caption:"Thoughtfully decorated"},
- {src:"https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=1600&q=88",alt:"Cake detail",caption:"The art of detail"},
- {src:"https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=1600&q=88",alt:"Custom patisserie creation",caption:"Made your way"},
- {src:"https://images.unsplash.com/photo-1519225421980-888cb4f6c5b2?auto=format&fit=crop&w=1600&q=88",alt:"Celebration cake",caption:"For meaningful celebrations"}
+const gallerySlides = [
+  {
+    "src": "images/gallery/cake-display.webp",
+    "alt": "Celebration cakes on pedestals surrounded by colourful flowers",
+    "caption": "The Pastry Quin cake display"
+  },
+  {
+    "src": "images/gallery/christmas-cakes.webp",
+    "alt": "Parvin adding finishing touches to Christmas gift and tree cakes",
+    "caption": "Christmas cakes"
+  },
+  {
+    "src": "images/gallery/woodland-cakes.webp",
+    "alt": "Parvin beside woodland cakes with bark textures and white flowers",
+    "caption": "Woodland cakes"
+  },
+  {
+    "src": "images/gallery/baking-class.webp",
+    "alt": "Bakers working with sponge cakes in a Pastry Quin class",
+    "caption": "Inside a baking class"
+  },
+  {
+    "src": "images/gallery/suitcase-cake.webp",
+    "alt": "Parvin beside a tiered cake with a suitcase base and woven basket topper",
+    "caption": "The suitcase cake"
+  },
+  {
+    "src": "images/gallery/pink-castle-cake.webp",
+    "alt": "Parvin beside a pink castle cake perched on a cloud",
+    "caption": "A castle in the clouds"
+  },
+  {
+    "src": "images/gallery/lemon-cake.webp",
+    "alt": "Parvin beside a tiered cake decorated with lemons",
+    "caption": "The lemon cake"
+  },
+  {
+    "src": "images/gallery/white-tiered-cake.webp",
+    "alt": "Parvin beside a tall white cake with floral details",
+    "caption": "The white tiered cake"
+  }
 ];
-const slideImage=document.getElementById("gallerySlideImage");
-if(slideImage){
- let activeSlide=0;
- const slideCaption=document.getElementById("gallerySlideText");
- const slideCount=document.getElementById("gallerySlideCount");
- const showSlide=(index)=>{
-  const slide=gallerySlides[index];
-  slideImage.classList.add("is-changing");
-  window.setTimeout(()=>{
-   slideImage.src=slide.src;slideImage.alt=slide.alt;
-   if(slideCaption)slideCaption.textContent=slide.caption;
-   if(slideCount)slideCount.textContent=String(index+1).padStart(2,"0")+" / "+String(gallerySlides.length).padStart(2,"0");
-   slideImage.classList.remove("is-changing");
-  },260);
- };
- window.setInterval(()=>{activeSlide=(activeSlide+1)%gallerySlides.length;showSlide(activeSlide);},5000);
+
+const slideImage = document.getElementById("gallerySlideImage");
+if (slideImage) {
+ const slideshow = slideImage.closest(".gallery-slideshow");
+ const slideCaption = document.getElementById("gallerySlideText");
+ const slideCount = document.getElementById("gallerySlideCount");
+ let activeSlide = 0;
+ let slideTimer;
+ let transitionTimer;
+
+ function showSlide(index) {
+  const slide = gallerySlides[index];
+  slideImage.src = slide.src;
+  slideImage.alt = slide.alt;
+  slideCaption.textContent = slide.caption;
+  slideCount.textContent = String(index + 1).padStart(2, "0") + " / " +
+   String(gallerySlides.length).padStart(2, "0");
+  slideImage.classList.remove("is-changing");
+  const nextImage = new Image();
+  nextImage.src = gallerySlides[(index + 1) % gallerySlides.length].src;
+ }
+
+ function startSlideshow() {
+  slideshow.classList.add("is-playing");
+  showSlide(0);
+  slideTimer = window.setInterval(() => {
+   slideImage.classList.add("is-changing");
+   transitionTimer = window.setTimeout(() => {
+    activeSlide = (activeSlide + 1) % gallerySlides.length;
+    showSlide(activeSlide);
+   }, 260);
+  }, 5000);
+ }
+
+ function stopSlideshow() {
+  window.clearInterval(slideTimer);
+  window.clearTimeout(transitionTimer);
+  slideshow.classList.remove("is-playing");
+  activeSlide = 0;
+  showSlide(0);
+ }
+
+ if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+   if (entry.isIntersecting) startSlideshow();
+   else stopSlideshow();
+  });
+  observer.observe(slideshow);
+ } else {
+  startSlideshow();
+ }
 }
