@@ -114,3 +114,33 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .gallery-showcase-grid{grid-template-rows:205px 155px}
 .gallery-showcase-foot{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Elegant footer brand sign-off */
+.footer-signoff{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  margin:0 28px 0 22px;
+  max-width:250px;
+  font-family:"Playfair Display",serif;
+  font-style:normal;
+  font-size:clamp(17px,1.6vw,21px);
+  line-height:1.35;
+  letter-spacing:.005em;
+  color:#f5e9df;
+}
+.footer-signoff span{font-weight:500}
+.footer-signoff em{
+  font-weight:500;
+  font-style:italic;
+  color:#c9a99b;
+}
+@media(max-width:650px){
+  .footer-signoff{
+    margin:4px 0 0;
+    font-size:18px;
+    line-height:1.35;
+  }
+}
