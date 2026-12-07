@@ -79,8 +79,17 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 
 
 /* Refined PASTRY QUIN gallery showcase */
-.pq-gallery-showcase{padding-top:105px;padding-bottom:105px;background:#f5eee7}
-.gallery-showcase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin:0 auto 38px;max-width:1320px}
+.pq-gallery-showcase{
+  display:grid;
+  grid-template-columns:minmax(0,620px) minmax(0,420px);
+  justify-content:center;
+  align-items:center;
+  column-gap:clamp(32px,6vw,88px);
+  padding-top:76px;
+  padding-bottom:76px;
+  background:#f5eee7;
+}
+.gallery-showcase-heading{display:grid;gap:26px}
 .gallery-showcase-heading>div:first-child{max-width:680px}
 .gallery-showcase-heading h2{font:500 clamp(42px,4.8vw,66px)/1.06 "Playfair Display",serif;letter-spacing:-.045em;margin:17px 0}
 .gallery-showcase-heading>div:first-child>p:last-child{max-width:590px;color:#806d65;font-size:12px;line-height:1.95;margin:18px 0 0}
@@ -97,14 +106,13 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .gallery-showcase-grid figure:hover img{transform:scale(1.045)}
 .gallery-showcase-grid .showcase-tall{grid-row:span 2}
 .gallery-showcase-grid figcaption{position:absolute;z-index:1;left:19px;right:15px;bottom:17px;color:#fffaf4;font:italic 17px "Playfair Display",serif;text-shadow:0 1px 8px rgba(0,0,0,.25)}
-.gallery-showcase-foot{max-width:1320px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.gallery-showcase-foot{grid-column:1 / -1;margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .gallery-showcase-foot a{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #b99a8c;padding-bottom:7px}
 .gallery-showcase-foot a b{font-size:15px;margin-left:8px;font-weight:400}
 @media(max-width:750px){
-.pq-gallery-showcase{padding-top:72px;padding-bottom:75px}
-.gallery-showcase-heading{display:block;margin-bottom:28px}
+.pq-gallery-showcase{grid-template-columns:minmax(0,1fr);row-gap:24px;padding-top:52px;padding-bottom:52px}
+.gallery-showcase-foot{margin-top:0}
 .gallery-showcase-heading h2{font-size:clamp(39px,10vw,54px)}
-.gallery-social{align-items:flex-start;margin-top:25px}
 .gallery-showcase-grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 175px;gap:9px}
 .gallery-showcase-grid .showcase-tall{grid-row:span 2}
 .gallery-showcase-grid figcaption{left:12px;bottom:12px;font-size:14px}
@@ -321,7 +329,8 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 
 /* Homepage gallery */
 .gallery-slideshow {
- max-width: 1050px;
+ width: 100%;
+ max-width: 420px;
  margin-inline: auto;
  padding: clamp(10px, 2vw, 24px);
  border: 1px solid #dfcfc3;
@@ -330,7 +339,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 }
 .gallery-slide-stage {
  position: relative;
- height: clamp(340px, 53vw, 660px);
+ aspect-ratio: 5 / 4;
  overflow: hidden;
  background: radial-gradient(ellipse at center, #51372e, #221815 82%);
 }
@@ -393,7 +402,6 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .gallery-slideshow.is-playing .gallery-slide-progress span { animation: gallery-progress 5s linear infinite; }
 @keyframes gallery-progress { to { transform: scaleX(1); } }
 @media (max-width: 520px) {
- .gallery-slide-stage { height: clamp(340px, 115vw, 540px); }
  .gallery-slide-bar { flex-wrap: wrap; }
  .gallery-slide-controls { margin-left: auto; }
 }
