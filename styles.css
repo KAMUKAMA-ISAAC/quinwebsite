@@ -446,3 +446,16 @@ footer > .footer-content {
 @media (max-width: 520px) {
   footer > .footer-content { grid-template-columns: minmax(0, 1fr); }
 }
+
+footer > .footer-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d7c6bc;
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: .035em;
+  line-height: 1.5;
+}
+.footer-bottom > span:last-child { text-align: right; }
+.footer-bottom a { text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
