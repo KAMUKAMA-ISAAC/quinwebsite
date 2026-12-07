@@ -3,11 +3,13 @@ const nav=document.querySelector(".nav");
 if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰"}));}
 const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN"};
 const params=new URLSearchParams(location.search);
-const page=params.get("page")||"home";
+const requestedPage=params.get("page");
+const page=Object.hasOwn(pageNames, requestedPage) ? requestedPage : "home";
 const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",gallery:"gallery",process:"process"};
 document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home","","founder-story"].includes(section.id):section.id!==sectionByPage[page]});
-if(!pageNames[page]){history.replaceState(null,"",location.pathname+"?page=home");}
-document.title=pageNames[page]||pageNames.home;
+if(requestedPage && requestedPage!==page){history.replaceState(null,"",location.pathname+"?page=home");}
+document.title=pageNames[page];
+if(page==="contact")document.getElementById("enquiryTitle").textContent="Contact us";
 const category=params.get("category");
 const categorySelect=document.getElementById("category");
 if(category&&categorySelect){categorySelect.value=category;}
@@ -26,7 +28,7 @@ if(orderForm)orderForm.addEventListener("submit",event=>{event.preventDefault();
 const RATE_URL="https://open.er-api.com/v6/latest/USD";let usdToUgx=null;const rateLabel=document.getElementById("exchangeRate");const money=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function renderUsdPrices(){if(!usdToUgx)return;document.querySelectorAll(".usd-equivalent[data-ugx]").forEach(node=>{node.textContent="≈ USD "+money.format(Number(node.dataset.ugx)/usdToUgx)});document.querySelectorAll("[data-class][data-class-ugx]").forEach(link=>{const amount=Number(link.dataset.classUgx);const usd=money.format(amount/usdToUgx);const message="Hello PASTRY QUIN, I’m interested in "+link.dataset.class+" (UGX "+amount.toLocaleString("en-US")+" / approximately USD "+usd+"). Please share registration details.";link.href="https://wa.me/256787915191?text="+encodeURIComponent(message);});}
 async function updateExchangeRate(){if(!rateLabel)return;try{const response=await fetch(RATE_URL,{cache:"no-store"});if(!response.ok)throw new Error("Rate service unavailable");const data=await response.json();const rate=Number(data?.rates?.UGX);if(data?.result!=="success"||!Number.isFinite(rate)||rate<=0)throw new Error("Invalid rate");usdToUgx=rate;renderUsdPrices();const updated=data.time_last_update_utc?new Date(data.time_last_update_utc):new Date();rateLabel.textContent="Indicative rate: 1 USD = UGX "+money.format(rate)+" · Updated "+updated.toLocaleString();}catch(error){rateLabel.textContent="Live USD conversion is temporarily unavailable. UGX prices remain unchanged.";document.querySelectorAll(".usd-equivalent").forEach(node=>node.textContent="USD rate unavailable");}}
-updateExchangeRate();
+if(page==="classes")updateExchangeRate();
 
 const gallerySlides = [
   {
