@@ -76,3 +76,41 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .footer-location .map-directions{display:inline-flex;align-items:center;gap:7px;margin-top:3px;padding:0 0 5px;font-size:8px;letter-spacing:.16em;color:#ead9d0;border-bottom:1px solid #a88779;transition:color .2s,border-color .2s}
 .footer-location .map-directions:hover{color:#fff;border-color:#ead9d0}
 @media(max-width:650px){.footer-map{height:185px;padding:6px}.footer-map:before{inset:6px}}
+
+
+/* Refined PASTRY QUIN gallery showcase */
+.pq-gallery-showcase{padding-top:105px;padding-bottom:105px;background:#f5eee7}
+.gallery-showcase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin:0 auto 38px;max-width:1320px}
+.gallery-showcase-heading>div:first-child{max-width:680px}
+.gallery-showcase-heading h2{font:500 clamp(42px,4.8vw,66px)/1.06 "Playfair Display",serif;letter-spacing:-.045em;margin:17px 0}
+.gallery-showcase-heading>div:first-child>p:last-child{max-width:590px;color:#806d65;font-size:12px;line-height:1.95;margin:18px 0 0}
+.gallery-social{display:flex;flex-direction:column;align-items:flex-end;gap:13px;flex:none;padding-bottom:5px}
+.gallery-social>span,.gallery-showcase-foot>span{font-size:8px;letter-spacing:.2em;color:#96776c;font-weight:700}
+.social-icons{display:flex;gap:10px}
+.social-icons a{width:46px;height:46px;display:grid;place-items:center;border:1px solid #cdb9ae;border-radius:50%;color:#53372f;background:rgba(255,253,249,.65);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.social-icons a:hover{background:#2b1917;color:#fffaf4;border-color:#2b1917;transform:translateY(-3px)}
+.social-icons svg{width:21px;height:21px;display:block}
+.gallery-showcase-grid{display:grid;grid-template-columns:1.16fr 1fr 1fr;grid-template-rows:235px 235px;gap:13px;max-width:1320px;margin:auto}
+.gallery-showcase-grid figure{position:relative;margin:0;overflow:hidden;background:#e8d9cf}
+.gallery-showcase-grid figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(34,19,15,.52));pointer-events:none}
+.gallery-showcase-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.gallery-showcase-grid figure:hover img{transform:scale(1.045)}
+.gallery-showcase-grid .showcase-tall{grid-row:span 2}
+.gallery-showcase-grid figcaption{position:absolute;z-index:1;left:19px;right:15px;bottom:17px;color:#fffaf4;font:italic 17px "Playfair Display",serif;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.gallery-showcase-foot{max-width:1320px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.gallery-showcase-foot a{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #b99a8c;padding-bottom:7px}
+.gallery-showcase-foot a b{font-size:15px;margin-left:8px;font-weight:400}
+@media(max-width:750px){
+.pq-gallery-showcase{padding-top:72px;padding-bottom:75px}
+.gallery-showcase-heading{display:block;margin-bottom:28px}
+.gallery-showcase-heading h2{font-size:clamp(39px,10vw,54px)}
+.gallery-social{align-items:flex-start;margin-top:25px}
+.gallery-showcase-grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 175px;gap:9px}
+.gallery-showcase-grid .showcase-tall{grid-row:span 2}
+.gallery-showcase-grid figcaption{left:12px;bottom:12px;font-size:14px}
+.social-icons a{width:43px;height:43px}
+}
+@media(max-width:420px){
+.gallery-showcase-grid{grid-template-rows:205px 155px}
+.gallery-showcase-foot{align-items:flex-start;flex-direction:column}
+}
