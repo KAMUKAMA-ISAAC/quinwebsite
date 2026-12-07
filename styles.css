@@ -211,7 +211,8 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   justify-content:center;
   gap:clamp(20px,2.35vw,36px);
   white-space:nowrap;
-  font-size:10px;
+  font-size:13px;
+  font-weight:600;
   letter-spacing:.045em;
 }
 .header .nav a{
@@ -219,7 +220,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   display:inline-flex;
   align-items:center;
   min-height:42px;
-  color:#5f4a43;
+  color:var(--ink);
   transition:color .2s ease;
 }
 .header .nav a:after{
@@ -232,7 +233,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   background:#a87569;
   transition:right .22s ease;
 }
-.header .nav a:hover{color:#a87569}
+.header .nav a:hover{color:#80574c}
 .header .nav a:hover:after{right:0}
 .header-actions {
   display: flex;
@@ -248,10 +249,10 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   padding: 0 14px;
   border: 1px solid #cbb3a8;
   border-radius: 2px;
-  color: #5c4038;
-  font-size: 9px;
+  color: var(--ink);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .075em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: background .2s ease, color .2s ease;
@@ -264,7 +265,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 }
 @media (min-width: 901px) and (max-width: 1050px) {
   .header { gap: 14px; padding-inline: 3.5%; }
-  .header .nav { gap: 15px; font-size: 9px; }
+  .header .nav { gap: 15px; font-size: 11px; }
 }
 @media (max-width: 900px) {
   .header {
@@ -291,6 +292,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
     left: 0;
     right: 0;
     padding: 12px 5%;
+    font-size: 14px;
     align-items: stretch;
     gap: 0;
     flex-direction: column;
