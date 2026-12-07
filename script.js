@@ -76,49 +76,75 @@ if (slideImage) {
  const slideshow = slideImage.closest(".gallery-slideshow");
  const slideCaption = document.getElementById("gallerySlideText");
  const slideCount = document.getElementById("gallerySlideCount");
+ const playback = document.getElementById("galleryPlayback");
+ const controls = playback.closest(".gallery-slide-controls");
+ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
  let activeSlide = 0;
- let slideTimer;
- let transitionTimer;
+ let inView = false;
+ let paused = reducedMotion.matches;
+ let timer;
+ let transition;
 
  function showSlide(index) {
-  const slide = gallerySlides[index];
+  activeSlide = (index + gallerySlides.length) % gallerySlides.length;
+  const slide = gallerySlides[activeSlide];
   slideImage.src = slide.src;
   slideImage.alt = slide.alt;
   slideCaption.textContent = slide.caption;
-  slideCount.textContent = String(index + 1).padStart(2, "0") + " / " +
+  slideCount.textContent = String(activeSlide + 1).padStart(2, "0") + " / " +
    String(gallerySlides.length).padStart(2, "0");
   slideImage.classList.remove("is-changing");
   const nextImage = new Image();
-  nextImage.src = gallerySlides[(index + 1) % gallerySlides.length].src;
+  nextImage.src = gallerySlides[(activeSlide + 1) % gallerySlides.length].src;
  }
 
- function startSlideshow() {
+ function stopPlayback() {
+  window.clearInterval(timer);
+  window.clearTimeout(transition);
+  slideImage.classList.remove("is-changing");
+  slideshow.classList.remove("is-playing");
+ }
+
+ function updatePlayback() {
+  stopPlayback();
+  playback.textContent = paused ? "▶" : "❚❚";
+  playback.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+  slideCaption.parentElement.setAttribute("aria-live", paused ? "polite" : "off");
+  if (paused || !inView) return;
   slideshow.classList.add("is-playing");
-  showSlide(0);
-  slideTimer = window.setInterval(() => {
+  timer = window.setInterval(() => {
+   if (reducedMotion.matches) {
+    showSlide(activeSlide + 1);
+    return;
+   }
    slideImage.classList.add("is-changing");
-   transitionTimer = window.setTimeout(() => {
-    activeSlide = (activeSlide + 1) % gallerySlides.length;
-    showSlide(activeSlide);
-   }, 260);
+   transition = window.setTimeout(() => showSlide(activeSlide + 1), 360);
   }, 5000);
  }
 
- function stopSlideshow() {
-  window.clearInterval(slideTimer);
-  window.clearTimeout(transitionTimer);
-  slideshow.classList.remove("is-playing");
-  activeSlide = 0;
-  showSlide(0);
- }
+ controls.hidden = false;
+ controls.querySelectorAll("[data-slide-step]").forEach(button => {
+  button.addEventListener("click", () => {
+   paused = true;
+   updatePlayback();
+   showSlide(activeSlide + Number(button.dataset.slideStep));
+  });
+ });
+ playback.addEventListener("click", () => {
+  paused = !paused;
+  updatePlayback();
+ });
 
  if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {
-   if (entry.isIntersecting) startSlideshow();
-   else stopSlideshow();
+   inView = entry.isIntersecting;
+   showSlide(0);
+   updatePlayback();
   });
-  observer.observe(slideshow);
+  observer.observe(slideshow.querySelector(".gallery-slide-stage"));
  } else {
-  startSlideshow();
+  inView = true;
+  showSlide(0);
+  updatePlayback();
  }
 }
