@@ -34,3 +34,11 @@ main>section[hidden]{display:none!important}
 body{min-height:100vh}
 .header{position:relative}
 @media(max-width:650px){.nav a{padding:5px 0}.header-cta{white-space:nowrap}}
+
+
+/* Footer physical location */
+.footer-location{display:flex;flex-direction:column;gap:7px;text-align:right;margin-left:auto;margin-right:24px}
+.footer-location small{font-size:8px;letter-spacing:.18em;color:#bca69b;font-weight:700}
+.footer-location b{font:500 16px "Playfair Display",serif;color:var(--cream)}
+.footer-location span{font-size:10px;letter-spacing:.04em;color:#d7c6bc}
+@media(max-width:650px){.footer-location{width:100%;text-align:left;margin:0;order:4}footer>div>a:last-child{margin-left:0}footer>div{align-items:flex-start}}
