@@ -259,3 +259,11 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   .header .nav a:after{display:none}
   .header .header-cta{min-height:36px;padding:0 11px;font-size:8px}
 }
+
+
+/* Mobile header: keep the cake-order action immediately before the menu icon */
+@media(max-width:650px){
+  .header .brand{order:1;min-width:0}
+  .header .header-cta{order:2;margin-left:auto;margin-right:0;flex-shrink:0;padding:0 10px;font-size:8px;letter-spacing:.08em}
+  .header .menu-toggle{order:3;margin:0 0 0 12px;flex-shrink:0}
+}
