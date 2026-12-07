@@ -187,3 +187,75 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
 .announcement:hover .announcement-track{animation-play-state:paused}
 @keyframes announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.announcement-track{animation:none;width:100%;justify-content:center}.announcement-track span[aria-hidden="true"]{display:none}}
+
+
+/* Balanced, refined desktop navigation */
+.header{
+  display:grid;
+  grid-template-columns:minmax(205px,1fr) auto minmax(145px,1fr);
+  column-gap:clamp(18px,2.4vw,38px);
+  padding-inline:clamp(28px,5.5vw,88px);
+}
+.header .brand{justify-self:start;white-space:nowrap}
+.header .nav{
+  justify-self:center;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,2.35vw,36px);
+  white-space:nowrap;
+  font-size:10px;
+  letter-spacing:.045em;
+}
+.header .nav a{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  color:#5f4a43;
+  transition:color .2s ease;
+}
+.header .nav a:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:5px;
+  height:1px;
+  background:#a87569;
+  transition:right .22s ease;
+}
+.header .nav a:hover{color:#a87569}
+.header .nav a:hover:after{right:0}
+.header .header-cta{
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 17px;
+  border:1px solid #cbb3a8;
+  color:#5c4038;
+  font-size:9px;
+  letter-spacing:.12em;
+  white-space:nowrap;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.header .header-cta:hover{
+  background:#2b1917;
+  border-color:#2b1917;
+  color:#fbf6ef;
+}
+@media(max-width:1050px) and (min-width:651px){
+  .header{grid-template-columns:minmax(175px,.9fr) auto minmax(125px,.7fr);column-gap:14px;padding-inline:3.5%}
+  .header .brand{gap:8px}
+  .header .brand-copy>span{font-size:18px}
+  .header .nav{gap:15px;font-size:9px}
+  .header .header-cta{padding-inline:11px;font-size:8px}
+}
+@media(max-width:650px){
+  .header{display:flex;justify-content:space-between;padding:0 5%}
+  .header .nav{gap:0;align-items:stretch;justify-content:flex-start;white-space:normal;font-size:11px}
+  .header .nav a{min-height:0;padding:10px 0}
+  .header .nav a:after{display:none}
+  .header .header-cta{min-height:36px;padding:0 11px;font-size:8px}
+}
