@@ -319,17 +319,84 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
   }
 }
 
-/* Homepage gallery: elegant five-second slideshow */
-.gallery-slideshow{height:clamp(300px,48vw,590px);max-height:590px;position:relative;overflow:hidden;background:#2b1917;box-shadow:0 16px 38px rgba(54,35,28,.09)}
-.gallery-slideshow>img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;transform:scale(1);transition:opacity .55s ease,transform 1.2s ease}
-.gallery-slideshow>img.is-changing{opacity:.18;transform:scale(1.015)}
-.gallery-slide-caption{position:absolute;left:clamp(18px,4vw,48px);right:20px;bottom:clamp(18px,4vw,42px);z-index:1;color:#fffaf4;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-.gallery-slide-caption span{font-size:9px;letter-spacing:.2em}
-.gallery-slide-caption p{font:italic clamp(22px,3vw,36px) "Playfair Display",serif;margin:9px 0 0}
-.gallery-slide-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3)}
-.gallery-slide-progress span{display:block;height:100%;width:100%;background:#f7e9dc;transform-origin:left;transform:scaleX(0)}
-.gallery-slideshow.is-playing .gallery-slide-progress span{animation:gallery-progress 5s linear infinite}
-@keyframes gallery-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Homepage gallery */
+.gallery-slideshow {
+ max-width: 1050px;
+ margin-inline: auto;
+ padding: clamp(10px, 2vw, 24px);
+ border: 1px solid #dfcfc3;
+ background: #fffaf4;
+ box-shadow: 0 20px 48px rgba(54, 35, 28, .09);
+}
+.gallery-slide-stage {
+ position: relative;
+ height: clamp(340px, 53vw, 660px);
+ overflow: hidden;
+ background: radial-gradient(ellipse at center, #51372e, #221815 82%);
+}
+.gallery-slide-stage img {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: contain;
+ opacity: 1;
+ transition: opacity .36s ease;
+}
+.gallery-slide-stage img.is-changing { opacity: 0; }
+.gallery-slide-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 14px;
+ padding: clamp(14px, 2vw, 24px) clamp(4px, 1vw, 12px) 4px;
+}
+.gallery-slide-caption span {
+ color: #75574a;
+ font-size: 10px;
+ letter-spacing: .16em;
+}
+.gallery-slide-caption p {
+ color: #39231e;
+ font: 500 clamp(18px, 2.5vw, 29px)/1.16 "Playfair Display", serif;
+ margin: 5px 0 0;
+}
+.gallery-slide-controls:not([hidden]) { display: flex; flex: none; gap: 5px; }
+.gallery-slide-controls button {
+ display: grid;
+ place-items: center;
+ width: 44px;
+ height: 44px;
+ padding: 0;
+ border: 1px solid #dfcfc3;
+ border-radius: 50%;
+ background: transparent;
+ color: #50362d;
+ font: 24px/1 "DM Sans", sans-serif;
+ cursor: pointer;
+}
+.gallery-slide-controls button:hover { background: #f0e3d8; }
+.gallery-slide-controls button:focus-visible { outline: 2px solid #75574a; outline-offset: 2px; }
+#galleryPlayback { font-size: 12px; }
+.gallery-slide-progress {
+ position: absolute;
+ inset: auto 0 0;
+ height: 2px;
+ background: rgba(255, 250, 244, .18);
+}
+.gallery-slide-progress span {
+ display: block;
+ height: 100%;
+ background: #dec0a5;
+ transform-origin: left;
+ transform: scaleX(0);
+}
+.gallery-slideshow.is-playing .gallery-slide-progress span { animation: gallery-progress 5s linear infinite; }
+@keyframes gallery-progress { to { transform: scaleX(1); } }
+@media (max-width: 520px) {
+ .gallery-slide-stage { height: clamp(340px, 115vw, 540px); }
+ .gallery-slide-bar { flex-wrap: wrap; }
+ .gallery-slide-controls { margin-left: auto; }
+}
 .gallery-showcase-foot a{font-weight:700}
 .founder-story{padding:100px 7%;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(35px,7vw,100px);align-items:start;background:#fbf6ef}
 .founder-portrait{display:block;width:100%;height:auto;position:sticky;top:25px}
@@ -356,8 +423,7 @@ footer>div>a.footer-home-arrow:hover{background:#59413b;transform:translateY(-2p
  .founder-facts{gap:8px}
  .founder-facts strong{font-size:29px}
  .founder-facts span{font-size:6.5px}
- .gallery-slideshow{height:380px}
  .gallery-all{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .gallery-all figcaption{font-size:13px;padding:10px}
 }
-@media(prefers-reduced-motion:reduce){.gallery-slideshow>img,.gallery-slideshow.is-playing .gallery-slide-progress span{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.gallery-slide-stage img,.gallery-slideshow.is-playing .gallery-slide-progress span{transition:none;animation:none}}
