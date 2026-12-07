@@ -1,11 +1,11 @@
 const menuButton=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".nav");
 if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰"}));}
-const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Story — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN"};
+const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN"};
 const params=new URLSearchParams(location.search);
 const page=params.get("page")||"home";
-const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"story",gallery:"gallery",process:"process"};
-document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home",""].includes(section.id):section.id!==sectionByPage[page]});
+const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",gallery:"gallery",process:"process"};
+document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home","","founder-story"].includes(section.id):section.id!==sectionByPage[page]});
 if(!pageNames[page]){history.replaceState(null,"",location.pathname+"?page=home");}
 document.title=pageNames[page]||pageNames.home;
 const category=params.get("category");
@@ -27,3 +27,32 @@ const RATE_URL="https://open.er-api.com/v6/latest/USD";let usdToUgx=null;const r
 function renderUsdPrices(){if(!usdToUgx)return;document.querySelectorAll(".usd-equivalent[data-ugx]").forEach(node=>{node.textContent="≈ USD "+money.format(Number(node.dataset.ugx)/usdToUgx)});document.querySelectorAll("[data-class][data-class-ugx]").forEach(link=>{const amount=Number(link.dataset.classUgx);const usd=money.format(amount/usdToUgx);const message="Hello PASTRY QUIN, I’m interested in "+link.dataset.class+" (UGX "+amount.toLocaleString("en-US")+" / approximately USD "+usd+"). Please share registration details.";link.href="https://wa.me/256787915191?text="+encodeURIComponent(message);});}
 async function updateExchangeRate(){if(!rateLabel)return;try{const response=await fetch(RATE_URL,{cache:"no-store"});if(!response.ok)throw new Error("Rate service unavailable");const data=await response.json();const rate=Number(data?.rates?.UGX);if(data?.result!=="success"||!Number.isFinite(rate)||rate<=0)throw new Error("Invalid rate");usdToUgx=rate;renderUsdPrices();const updated=data.time_last_update_utc?new Date(data.time_last_update_utc):new Date();rateLabel.textContent="Indicative rate: 1 USD = UGX "+money.format(rate)+" · Updated "+updated.toLocaleString();}catch(error){rateLabel.textContent="Live USD conversion is temporarily unavailable. UGX prices remain unchanged.";document.querySelectorAll(".usd-equivalent").forEach(node=>node.textContent="USD rate unavailable");}}
 updateExchangeRate();
+
+// PASTRY QUIN homepage gallery: one image, changing every five seconds.
+const gallerySlides=[
+ {src:"https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1600&q=88",alt:"Elegant celebration cake",caption:"Made for the moments that matter"},
+ {src:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=88",alt:"Beautifully finished celebration cake",caption:"The finishing touch"},
+ {src:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1600&q=88",alt:"Delicate patisserie creation",caption:"A little sweetness"},
+ {src:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1600&q=88",alt:"Cake made for sharing",caption:"Worth gathering around"},
+ {src:"https://images.unsplash.com/photo-1557979619-445218f326b9?auto=format&fit=crop&w=1600&q=88",alt:"Decorated cake",caption:"Thoughtfully decorated"},
+ {src:"https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=1600&q=88",alt:"Cake detail",caption:"The art of detail"},
+ {src:"https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=1600&q=88",alt:"Custom patisserie creation",caption:"Made your way"},
+ {src:"https://images.unsplash.com/photo-1519225421980-888cb4f6c5b2?auto=format&fit=crop&w=1600&q=88",alt:"Celebration cake",caption:"For meaningful celebrations"}
+];
+const slideImage=document.getElementById("gallerySlideImage");
+if(slideImage){
+ let activeSlide=0;
+ const slideCaption=document.getElementById("gallerySlideText");
+ const slideCount=document.getElementById("gallerySlideCount");
+ const showSlide=(index)=>{
+  const slide=gallerySlides[index];
+  slideImage.classList.add("is-changing");
+  window.setTimeout(()=>{
+   slideImage.src=slide.src;slideImage.alt=slide.alt;
+   if(slideCaption)slideCaption.textContent=slide.caption;
+   if(slideCount)slideCount.textContent=String(index+1).padStart(2,"0")+" / "+String(gallerySlides.length).padStart(2,"0");
+   slideImage.classList.remove("is-changing");
+  },260);
+ };
+ window.setInterval(()=>{activeSlide=(activeSlide+1)%gallerySlides.length;showSlide(activeSlide);},5000);
+}
