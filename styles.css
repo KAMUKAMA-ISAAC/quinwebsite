@@ -25,10 +25,6 @@
 .recipes-mark em{font-size:clamp(28px,3.5vw,48px);letter-spacing:-.04em;color:#9a6d61;margin:12px 0}
 @media(max-width:750px){.quick-start{padding:65px 6% 72px}.quick-start-grid{grid-template-columns:1fr;gap:12px}.quick-card{min-height:205px;padding:25px}.quick-card h3{margin-top:23px;font-size:29px}.recipes{grid-template-columns:1fr;gap:30px}.recipes-mark{min-height:220px}}
 
-/* Order enquiry contact preference */
-#emailField[hidden]{display:none}
-#contactMethod{cursor:pointer}
-
 /* Dedicated same-tab destinations: keep only the active page visible. */
 main>section[hidden]{display:none!important}
 body{min-height:100vh}
@@ -459,3 +455,18 @@ footer > .footer-bottom {
 }
 .footer-bottom > span:last-child { text-align: right; }
 .footer-bottom a { text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+/* Editorial header — restrained, clear hierarchy */
+.header{background:var(--paper);border-bottom:1px solid var(--line)}
+.header .nav{font:500 13px/1.35 "DM Sans",sans-serif;letter-spacing:.025em;gap:clamp(16px,2vw,32px)}
+.header .nav a{color:var(--ink)}
+.header .nav a:after{background:var(--ink);bottom:7px}
+.header .nav a[aria-current="page"]:after,.header .nav a:focus-visible:after{right:0}
+.header .header-actions{gap:10px}
+.header .header-actions a{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-radius:0;min-height:46px;padding:0 20px;border:1px solid var(--ink)}
+.header .header-cta{background:var(--ink);color:var(--paper)}
+.header .header-call{background:transparent;color:var(--ink)}
+.header .header-cta:hover{background:#53382e;border-color:#53382e}
+.header .header-call:hover{background:var(--ink);color:var(--paper)}
+@media(min-width:901px) and (max-width:1180px){.header{padding-inline:3%;column-gap:12px}.header .nav{font-size:12px;gap:16px}.header .header-actions a{padding-inline:12px}}
+@media(max-width:900px){.header{padding:12px 5%;row-gap:12px}.header .nav{gap:0;font-size:14px;background:var(--paper)}.header .nav a{border-bottom:1px solid var(--line);padding:10px 0}.header .nav a:after{display:none}.header .nav a[aria-current="page"]{font-weight:700}.header .header-actions a{flex:1;min-height:44px}.header .menu-toggle{font-size:22px}}
