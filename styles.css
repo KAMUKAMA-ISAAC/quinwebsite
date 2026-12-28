@@ -767,3 +767,40 @@ body .header .brand>img{width:48px;height:48px;flex:none}
 
 body .social-row .social-icons .social-instagram:hover{background:linear-gradient(110deg,#833ab4 0%,#bc1888 42%,#d62976 70%,#f77737 100%);border-color:#b52677}
 body .social-row .social-icons .social-tiktok:hover{background:#000;border-color:#000}
+
+
+/* Official brand lockup — larger logo and a tailored editorial wordmark. */
+body .header .brand{gap:12px;align-items:center}
+body .header .brand>img{display:block;width:62px;height:62px;object-fit:contain;flex:none}
+body .header .brand-copy{display:flex;flex-direction:column;align-items:center;gap:7px}
+body .header .brand-copy>span{font-family:"Bodoni Moda",var(--pq-serif);font-weight:500;font-style:normal;font-size:clamp(30px,2.8vw,41px);line-height:1.03;letter-spacing:-.047em;color:#2b1917;text-transform:none;white-space:nowrap}
+body .header .brand-copy>small{font:500 9px/1 var(--pq-sans);letter-spacing:.27em;color:#745c50;text-align:center}
+body footer .footer-brand>img{width:60px;height:60px;object-fit:contain;flex:none}
+body footer .footer-bottom a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+body footer .footer-bottom a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:901px) and (max-width:1180px){
+ body .header .brand{gap:10px}
+ body .header .brand>img{width:54px;height:54px}
+ body .header .brand-copy>span{font-size:31px}
+}
+@media(max-width:900px){
+ body .header .brand>img{width:50px;height:50px}
+ body .header .brand-copy>span{font-size:clamp(27px,3.3vw,32px)}
+ body .header .brand-copy>small{font-size:8px;letter-spacing:.23em}
+}
+@media(max-width:520px){
+ body .header .brand{gap:8px}
+ body .header .brand>img{width:44px;height:44px}
+ body .header .brand-copy{gap:5px}
+ body .header .brand-copy>span{font-size:27px}
+ body .header .brand-copy>small{font-size:7px;letter-spacing:.2em}
+}
+@media(max-width:420px){
+ body .header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 4%}
+ body .header .brand{grid-column:1;grid-row:1;justify-self:start;margin:0}
+ body .header .brand>img{width:54px;height:54px}
+ body .header .brand-copy>span{font-size:33px}
+ body .header .menu-toggle{grid-column:2;grid-row:1;justify-self:end;margin:0}
+ body .header .header-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ body .header .header-actions a{width:100%;min-height:40px}
+}
