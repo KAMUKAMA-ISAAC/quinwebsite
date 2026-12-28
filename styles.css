@@ -711,3 +711,59 @@ body footer .footer-bottom{max-width:1320px;margin:auto;border-top:1px solid #62
  body footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:5px}
  body footer .footer-bottom>span:last-child{text-align:left}
 }
+
+
+/* Recognizable social channels, centered above the gallery. */
+body .pq-gallery-showcase>.gallery-social.social-row{display:flex;align-items:center;justify-content:center;width:100%;margin:0 auto clamp(24px,4vw,40px);padding:0}
+body .social-row .social-icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:390px;margin:0 auto;gap:12px}
+body .social-row .social-icons a{width:100%;min-width:0;height:50px;padding:0 10px;border-radius:5px;border:1px solid transparent;font:600 15px/1.2 var(--pq-sans);color:#fff;box-shadow:none;gap:9px;white-space:nowrap;transition:filter .15s ease;transform:none}
+body .social-row .social-instagram{background:linear-gradient(110deg,#833ab4 0%,#bc1888 42%,#d62976 70%,#f77737 100%);border-color:#b52677}
+body .social-row .social-tiktok{background:#000;border-color:#000}
+body .social-row .social-icons a:hover{filter:brightness(.9);color:white;transform:none}
+body .social-row .social-icons svg{width:22px;height:22px}
+body .social-row .social-tiktok svg{filter:drop-shadow(-1.3px 0 #25f4ee) drop-shadow(1.3px .7px #fe2c55)}
+body .pq-gallery-showcase>.gallery-showcase-heading{display:flex;justify-content:center;align-items:center;text-align:center;margin:0 0 22px}
+body .pq-gallery-showcase>.gallery-showcase-heading h2{margin:0}
+
+/* A larger classic Pastry Quin wordmark; the official logo is unchanged. */
+body .header .brand{align-items:center;min-width:0;gap:clamp(8px,1vw,14px)}
+body .header .brand-copy{gap:5px}
+body .header .brand-copy>span{font-family:var(--pq-serif);font-weight:400;font-size:clamp(25px,2.45vw,36px);line-height:1;letter-spacing:.045em;color:#2b1917;white-space:nowrap}
+body .header .brand-copy>small{font-family:var(--pq-sans);font-weight:500;font-size:9px;line-height:1;letter-spacing:.23em;color:#745c50}
+body .header .brand>img{width:48px;height:48px;flex:none}
+@media(min-width:901px) and (max-width:1180px){
+ body .header{gap:12px;padding-inline:3%}
+ body .header .nav{gap:12px}
+ body .header .brand-copy>span{font-size:25px}
+ body .header .brand>img{width:42px;height:42px}
+}
+@media(max-width:900px){
+ body .header .brand-copy>span{font-size:clamp(22px,3.2vw,29px)}
+ body .header .brand-copy>small{font-size:8px;letter-spacing:.17em}
+ body .header .brand>img{width:40px;height:40px}
+}
+@media(max-width:520px){
+ body .header{padding-inline:3%;gap:7px}
+ body .header .brand{gap:5px}
+ body .header .brand-copy{gap:3px}
+ body .header .brand-copy>span{font-size:clamp(21px,5.2vw,25px);letter-spacing:.025em}
+ body .header .brand-copy>small{font-size:7px;letter-spacing:.13em}
+ body .header .brand>img{width:32px;height:32px}
+ body .header .header-actions{gap:4px}
+ body .header .header-actions a{padding-inline:7px;font-size:11px;min-height:40px}
+ body .social-row .social-icons{max-width:350px;gap:9px}
+ body .social-row .social-icons a{font-size:14px;gap:7px;min-height:48px}
+}
+@media(max-width:380px){
+ body .header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:7px;padding-block:9px}
+ body .header .brand{grid-column:1;grid-row:1;margin:0}
+ body .header .brand-copy>span{font-size:25px}
+ body .header .brand>img{width:38px;height:38px}
+ body .header .menu-toggle{grid-column:2;grid-row:1;justify-self:end;margin:0}
+ body .header .header-actions{grid-column:1/-1;grid-row:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ body .header .header-actions a{width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){body .social-row .social-icons a{transition:none}}
+
+body .social-row .social-icons .social-instagram:hover{background:linear-gradient(110deg,#833ab4 0%,#bc1888 42%,#d62976 70%,#f77737 100%);border-color:#b52677}
+body .social-row .social-icons .social-tiktok:hover{background:#000;border-color:#000}
