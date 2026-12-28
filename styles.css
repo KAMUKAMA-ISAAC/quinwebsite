@@ -540,3 +540,49 @@ footer > .footer-bottom {
 
 /* Pastry Quin signature buttons */
 body .opening-actions a,body .button,body .header .header-actions a,body .text-link,body .map-directions,body .quick-card>b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 24px;border:1px solid #b9a295;border-radius:7px;background:#fffaf4;color:#38251f;font:500 14px/1.25 "DM Sans",sans-serif;letter-spacing:.025em;text-transform:none;text-align:center;text-decoration:none;box-shadow:0 2px 5px #38251f0d;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s;cursor:pointer}body .opening-actions a{width:100%;min-height:50px}body .opening-actions a:first-child,body .button.dark,body .header .header-actions .header-cta{background:#39251f;color:#fffaf4;border-color:#39251f}body .opening-actions a:hover,body .button:hover,body .header .header-actions a:hover,body .text-link:hover,body .map-directions:hover,body .quick-card:hover>b{background:#594036;color:#fffaf4;border-color:#594036;box-shadow:0 4px 10px #38251f1a}body .opening-actions a:active,body .button:active{transform:translateY(1px)}body .opening-actions a:focus-visible,body .button:focus-visible,body .text-link:focus-visible{outline:2px solid #9a7569;outline-offset:3px}body .opening-actions a span,body .quick-arrow,body .quick-card>b span{display:none}body .quick-card>b{margin-top:auto}body .gallery-slide-controls button{border-radius:7px;background:#fffaf4;color:#39251f} @media(max-width:650px){body .opening-actions a{min-height:44px;padding:10px 16px}body .header .header-actions a{min-height:40px;padding:8px;font-size:11px}body .button,body .text-link{padding:12px 18px}}
+
+
+/* Stable, readable form controls on touch screens. */
+@media (pointer:coarse), (max-width:900px){
+  html:focus-within{scroll-behavior:auto}
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea,[contenteditable="true"]{
+    font-size:16px;line-height:1.5;min-width:0;max-width:100%;scroll-margin-block:16px;
+  }
+  input[type="date"]{min-height:44px;width:100%;max-width:100%}
+  form .field-row>*{min-width:0}
+}
+
+/* Immersive, softly blended homepage photography. */
+body .hero.pq-opening{
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  gap:clamp(8px,3vw,42px);
+  padding:0 clamp(14px,3.5vw,56px) 0 clamp(20px,7vw,108px);
+  background:linear-gradient(90deg,#f7eee3 0%,#f7eee3 32%,#e0ccba 48%,#b4967f 70%,#a88973 100%);
+}
+body .pq-opening .hero-photo{
+  display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;max-width:none;overflow:hidden;
+}
+body .pq-opening .hero-photo img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 95%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 95%,transparent);
+  mask-composite:intersect;
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:599px){
+  body .hero.pq-opening{
+    grid-template-columns:minmax(0,1fr);gap:8px;
+    padding:0 0 max(14px,env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,#a88a73 0%,#b09681 42%,#bca28e 57%,#e4d3c0 76%,#f7eee3 91%);
+  }
+  body .pq-opening .hero-copy{width:calc(100% - 32px);max-width:580px}
+  body .pq-opening .hero-photo{max-width:none}
+  body .pq-opening .hero-photo img{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,#000 0%,#000 92%,transparent);
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,#000 0%,#000 92%,transparent);
+  }
+}
+@media(min-width:600px) and (max-width:900px) and (orientation:portrait){
+  body .pq-opening .hero-copy{max-width:720px}
+}
