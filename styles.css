@@ -560,7 +560,7 @@ body .hero.pq-opening{
   background:linear-gradient(90deg,#f7eee3 0%,#f7eee3 32%,#e0ccba 48%,#b4967f 70%,#a88973 100%);
 }
 body .pq-opening .hero-photo{
-  display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;max-width:none;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;width:100%;height:100%;min-height:0;min-width:0;max-width:none;overflow:hidden;
 }
 body .pq-opening .hero-photo img{
   display:block;width:auto;height:auto;max-width:100%;max-height:100%;
