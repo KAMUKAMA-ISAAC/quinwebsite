@@ -804,3 +804,10 @@ body footer .footer-bottom a:hover{text-decoration:underline;text-underline-offs
  body .header .header-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
  body .header .header-actions a{width:100%;min-height:40px}
 }
+
+
+/* Seamless header-to-hero transition, confined to the very top edge. */
+body:has(.hero.pq-opening:not([hidden])) .header{border-bottom-color:transparent}
+body .hero.pq-opening{position:relative;isolation:isolate}
+body .hero.pq-opening:before{content:"";position:absolute;inset:0 0 auto;height:clamp(15px,3.6vh,38px);background:linear-gradient(to bottom,#fffdf9 0%,rgba(255,253,249,.65) 25%,rgba(255,253,249,0) 100%);pointer-events:none;z-index:2}
+@media(max-width:900px) and (orientation:portrait),(max-width:599px){body .hero.pq-opening:before{height:clamp(13px,3vh,28px)}}
