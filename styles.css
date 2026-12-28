@@ -791,8 +791,8 @@ body footer .footer-bottom a:hover{text-decoration:underline;text-underline-offs
 /* Seamless header-to-hero transition, confined to the very top edge. */
 body:has(.hero.pq-opening:not([hidden])) .header{border-bottom-color:transparent}
 body .hero.pq-opening{position:relative;isolation:isolate}
-body .hero.pq-opening:before{content:"";position:absolute;inset:0 0 auto;height:clamp(15px,3.6vh,38px);background:linear-gradient(to bottom,#fffdf9 0%,rgba(255,253,249,.65) 25%,rgba(255,253,249,0) 100%);pointer-events:none;z-index:2}
-@media(max-width:900px) and (orientation:portrait),(max-width:599px){body .hero.pq-opening:before{height:clamp(13px,3vh,28px)}}
+body .hero.pq-opening:before{content:"";position:absolute;inset:0 0 auto;height:clamp(32px,6vh,58px);background:linear-gradient(to bottom,#fffdf9 0%,rgba(255,253,249,.96) 10%,rgba(255,253,249,.78) 25%,rgba(255,253,249,.48) 45%,rgba(255,253,249,.22) 65%,rgba(255,253,249,.065) 83%,rgba(255,253,249,0) 100%);pointer-events:none;z-index:2}
+@media(max-width:900px) and (orientation:portrait),(max-width:599px){body .hero.pq-opening:before{height:clamp(26px,5.5vh,48px)}}
 
 
 /* Original one-line header arrangement, with an editorial wordmark. */
