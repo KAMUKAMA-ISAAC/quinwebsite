@@ -1645,3 +1645,29 @@ body #recipes .cookbook-launch-details{min-width:0}
   }
   body #recipes .cookbook-object .cover-title>b{font-size:clamp(42px,min(4.1vw,8svh),58px)}
 }
+
+
+/* Consistent readable editorial typography through the remaining desktop pages.
+   Override legacy small-body styles without changing any copy or page structure. */
+@media(min-width:901px){
+  body #founder-story .founder-copy{max-width:690px}
+  body #founder-story .founder-copy>p:not(.eyebrow){
+    font:400 16px/1.68 var(--pq-sans);color:#55473d;margin:0 0 17px
+  }
+  body #founder-story .founder-copy>p.founder-lead{
+    font-size:18px;line-height:1.62;color:#39251f;margin-bottom:22px
+  }
+  body #founder-story .founder-copy>p:last-child{margin-bottom:0}
+  body #classes .class-card:not(.physical-programme)>p:not(.class-price){
+    font:400 16px/1.55 var(--pq-sans);color:#55473d;margin:0 0 17px
+  }
+  body #classes .class-card:not(.physical-programme) .button{margin-top:auto}
+  body #classes .exchange-rate{font-size:13px;line-height:1.5}
+  body #process .steps article{min-width:0}
+  body #process .steps i{font:600 12px/1.4 var(--pq-sans);color:#725b4e}
+  body #process .steps h3{line-height:1.15;margin:20px 0 15px}
+  body #process .steps p{margin:0;line-height:1.65}
+  body footer .footer-brand>img{
+    background:#f6eee4;border-radius:50%;padding:4px;filter:none
+  }
+}
