@@ -878,3 +878,102 @@ body .header .brand-copy>small{text-align:left}
 @media (min-width: 901px) and (max-width: 1080px) {
   body #gallery .gallery-all { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 }
+
+/* Course information: structured facts and essentials, readable at every width. */
+body .physical-programme .programme-facts{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:4px 0 20px;padding:0;border-top:1px solid var(--line)}
+body .programme-facts div{min-width:0;padding:12px 0;border-bottom:1px solid var(--line)}
+body .programme-facts dt{font:600 12px/1.4 var(--pq-sans);color:#756157;margin-bottom:4px}
+body .programme-facts dd{margin:0;font:400 16px/1.4 var(--pq-sans);color:var(--ink)}
+body .programme-detail{width:100%;margin:0 0 11px}
+body .programme-detail h4{font:600 14px/1.4 var(--pq-sans);margin:0 0 5px;color:var(--ink)}
+body .physical-programme .programme-closing{font:400 19px/1.45 var(--pq-serif);color:var(--ink);padding-top:14px;border-top:1px solid var(--line);margin:5px 0 22px}
+body .classes-foot{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px}
+body .classes-foot .exchange-rate,body .classes-foot .classes-note{margin:0;font:400 13px/1.4 var(--pq-sans)}
+body .class-price .usd-equivalent[hidden]{display:none}
+body footer .footer-contact .footer-email{font:400 16px/1.5 var(--pq-sans);color:#f1e4d7;overflow-wrap:anywhere;text-decoration:none}
+body footer .footer-contact .footer-email:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){body .physical-programme .programme-facts{gap:0 12px}body .programme-facts dd{font-size:15px}}
+/* Desktop-only refinement: a consistent editorial system from first screen to footer. */
+@media(min-width:901px){
+ :root{--pq-desktop-gutter:max(5%,calc((100% - 1260px)/2))}
+ body{background:#fbf8f3}
+ body .header{height:90px;min-height:90px;padding-inline:clamp(24px,3.8vw,70px);gap:clamp(14px,2.1vw,34px);justify-content:space-between;background:#fffdf9}
+ body .header .brand{flex:none;gap:12px}
+ body .header .nav{margin-left:auto;gap:clamp(13px,1.8vw,27px)}
+ body .header .nav a{font-size:14px;white-space:nowrap}
+ body .header .nav a[aria-current="page"]:after{right:0}
+ body .header .header-actions{flex:none;gap:8px}
+ body .header .header-actions a{min-height:44px;padding:10px 17px;font-size:14px;white-space:nowrap}
+ body .hero.pq-opening{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;padding-left:var(--pq-desktop-gutter);min-height:480px;height:calc(100svh - var(--pq-chrome));max-height:820px}
+ body .pq-opening .hero-copy{max-width:470px;margin:0 auto 0 0;padding:28px 32px 28px 0}
+ body .pq-opening h1{font-size:clamp(64px,6.4vw,110px);line-height:.94;letter-spacing:-.045em;margin:0 0 32px}
+ body .pq-opening .opening-actions{max-width:340px;gap:10px}
+ body .pq-opening .opening-actions a{min-height:52px;letter-spacing:.01em;font-size:16px}
+ body .pq-opening .hero-photo img{height:100%;max-height:100%;max-width:100%;width:auto;object-fit:contain}
+ body main>.section:not(.pq-gallery-showcase):not(.hero),body main>.founder-story{padding-inline:var(--pq-desktop-gutter);padding-block:clamp(58px,6vw,90px)}
+ body .section h2,body .founder-copy h2{font-size:clamp(48px,4.4vw,70px);line-height:1.02;letter-spacing:-.035em}
+ body .section-head{align-items:center;margin-bottom:30px}
+ body .section-head h2{margin:0}
+ body .button,body .text-link,body .gallery-showcase-foot .gallery-button{font-size:16px;min-height:48px;padding:12px 24px}
+ body .pq-gallery-showcase{background:#f5eee7}
+ body .pq-gallery-showcase .gallery-slide-controls{margin:0 auto}
+ body .pq-gallery-showcase .gallery-slide-bar{justify-content:center}
+ body #collections .cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:18px}
+ body #collections .cake-card,body #collections .cake-card.tall{display:flex;flex-direction:column;grid-row:auto;min-height:0;color:var(--ink);background:#fffdf9;border:1px solid var(--line);overflow:hidden}
+ body #collections .cake-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+ body #collections .cake-card:after{display:none}
+ body #collections .cake-card b{position:static;padding:18px 15px;font:400 clamp(20px,1.9vw,27px)/1.12 var(--pq-serif);color:var(--ink)}
+ body #collections .cake-card:hover,body #collections .cake-card:focus-visible{border-color:#8d7161;outline-offset:3px}
+ body #classes .section-head,body #gallery .section-head{justify-content:center;text-align:center}
+ body #classes .class-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:18px;align-items:stretch}
+ body #classes .physical-programme{grid-row:span 2;padding:clamp(28px,3.5vw,48px);border-color:#c6b3a4}
+ body #classes .class-card:not(.physical-programme){padding:clamp(24px,2.7vw,36px)}
+ body #classes .class-card h3{font-size:clamp(28px,3vw,40px);margin-bottom:16px}
+ body #classes .class-price{font-size:clamp(27px,2.6vw,36px);margin-bottom:23px}
+ body #classes .class-price .usd-equivalent{font-size:14px}
+ body #classes .programme-facts{gap:0 28px}
+ body #classes .programme-facts div{padding-block:16px}
+ body #classes .programme-detail{margin-bottom:16px}
+ body #classes .classes-foot{margin-top:25px}
+ body #recipes{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(36px,7vw,100px);min-height:560px}
+ body #recipes .cookbook-teaser{min-height:420px;display:flex;justify-content:center;border:1px solid #d9cabd;background:#eee4d9;padding:36px}
+ body #recipes .cookbook-cover{width:220px;min-height:285px;padding:25px 18px;box-shadow:5px 6px 0 #c5b5a6}
+ body #recipes .cookbook-cover strong{font-size:45px}
+ body #recipes .cookbook-cover>span,body #recipes .cookbook-cover>small{font-size:10px}
+ body #recipes .coming-soon{margin:15px 0 0}
+ body .founder-story{background:#fffdf9;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(38px,6vw,84px)}
+ body .founder-portrait{position:sticky;top:30px;display:block;width:100%;max-width:none;max-height:none;aspect-ratio:781/1080;object-fit:cover}
+ body .founder-copy{max-width:none;padding:8px 0}
+ body .founder-copy h3{font-size:30px;margin:10px 0 26px}
+ body .founder-copy p{font-size:17px;line-height:1.68;margin-bottom:18px}
+ body .founder-copy .founder-lead{font-size:18px;color:#39251f}
+ body #order{grid-template-columns:minmax(210px,.65fr) minmax(0,1.35fr);gap:clamp(30px,5vw,80px);min-height:500px}
+ body #order .contact{max-width:280px;margin-top:30px}
+ body #order form{padding:clamp(28px,3.3vw,45px);border:1px solid #e0d4c9}
+ body #order .field-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ body #order input,body #order select,body #order textarea{min-width:0;background:#fffdf9;border:1px solid #d8cbbd;padding:12px 14px;border-radius:2px;min-height:47px}
+ body #order input:focus,body #order select:focus,body #order textarea:focus{outline:2px solid #9c806d;outline-offset:2px}
+ body #order .form-status:empty{display:none}
+ body #process{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:48px}
+ body #process .steps{gap:24px}
+ body #process .steps article{padding:20px 0}
+ body #process .steps h3{font-size:26px}
+ body footer{padding-inline:var(--pq-desktop-gutter);padding-top:54px}
+ body footer>.footer-content{gap:clamp(24px,5vw,70px);grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.3fr)}
+ body footer .footer-brand{min-width:0}
+ body footer .footer-brand .brand-copy>span{font-size:clamp(15px,1.7vw,23px)}
+ body footer .footer-map{height:190px}
+ body footer .footer-bottom{padding-top:18px}
+}
+@media(min-width:901px) and (max-width:1180px){
+ body .header{padding-inline:3%;gap:12px}
+ body .header .brand{gap:8px}
+ body .header .brand>img{width:48px;height:48px}
+ body .header .brand-copy>span{font-size:30px}
+ body .header .nav{gap:11px}
+ body .header .nav a{font-size:12px}
+ body .header .header-actions a{font-size:12px;padding-inline:11px}
+ body #collections .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:901px) and (max-height:600px){body .hero.pq-opening{min-height:410px;height:auto}body .pq-opening .hero-photo{height:410px}body .pq-opening h1{display:block;font-size:clamp(45px,5.5vw,70px)}}
+@media(prefers-reduced-motion:reduce){body a,body button{transition:none}}

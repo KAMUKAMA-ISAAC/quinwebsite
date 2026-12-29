@@ -18,9 +18,34 @@ const dateInput=document.querySelector('input[name="date"]');
 if(dateInput){const now=new Date();dateInput.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
 const orderForm=document.getElementById("orderForm");
 if(orderForm)orderForm.addEventListener("submit",event=>{event.preventDefault();const data=new FormData(event.currentTarget);const fields=["name","phone","category","date","servings","flavour","details"];const labels={name:"Name",phone:"Phone / WhatsApp",category:"Cake type",date:"Needed by",servings:"Approximate servings",flavour:"Preferred flavour",details:"Cake details"};const lines=["Hello PASTRY QUIN, I’d like to enquire about a cake.",...fields.map(key=>labels[key]+": "+(data.get(key)||"Not provided"))];const message=lines.join("\n");document.querySelector(".form-status").textContent="Opening WhatsApp with your enquiry ready to send.";location.href="https://wa.me/256787915191?text="+encodeURIComponent(message);});
-const RATE_URL="https://open.er-api.com/v6/latest/USD";let usdToUgx=null;const rateLabel=document.getElementById("exchangeRate");const money=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-function renderUsdPrices(){if(!usdToUgx)return;document.querySelectorAll(".usd-equivalent[data-ugx]").forEach(node=>{node.textContent="≈ USD "+money.format(Number(node.dataset.ugx)/usdToUgx)});document.querySelectorAll("[data-class][data-class-ugx]").forEach(link=>{const amount=Number(link.dataset.classUgx);const usd=money.format(amount/usdToUgx);const message="Hello PASTRY QUIN, I’m interested in "+link.dataset.class+" (UGX "+amount.toLocaleString("en-US")+" / approximately USD "+usd+"). Please share registration details.";link.href="https://wa.me/256787915191?text="+encodeURIComponent(message);});}
-async function updateExchangeRate(){if(!rateLabel)return;try{const response=await fetch(RATE_URL,{cache:"no-store"});if(!response.ok)throw new Error("Rate service unavailable");const data=await response.json();const rate=Number(data?.rates?.UGX);if(data?.result!=="success"||!Number.isFinite(rate)||rate<=0)throw new Error("Invalid rate");usdToUgx=rate;renderUsdPrices();const updated=data.time_last_update_utc?new Date(data.time_last_update_utc):new Date();rateLabel.textContent="Indicative rate: 1 USD = UGX "+money.format(rate)+" · Updated "+updated.toLocaleString();}catch(error){rateLabel.textContent="Live USD conversion is temporarily unavailable. UGX prices remain unchanged.";document.querySelectorAll(".usd-equivalent").forEach(node=>node.textContent="USD rate unavailable");}}
+const RATE_URL="https://open.er-api.com/v6/latest/USD";
+const rateLabel=document.getElementById("exchangeRate");
+const decimalMoney=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const wholeMoney=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+function renderCurrencyPrices(rate){
+  document.querySelectorAll(".usd-equivalent[data-ugx]").forEach(node=>{node.textContent="≈ USD "+decimalMoney.format(Number(node.dataset.ugx)/rate);});
+  document.querySelectorAll(".usd-equivalent[data-usd]").forEach(node=>{node.textContent=(node.dataset.from==="true"?"Approx. from UGX ":"≈ UGX ")+wholeMoney.format(Number(node.dataset.usd)*rate);});
+  document.querySelectorAll("[data-class][data-class-ugx], [data-class][data-class-usd]").forEach(link=>{
+    const isUsd=link.hasAttribute("data-class-usd"),amount=Number(isUsd?link.dataset.classUsd:link.dataset.classUgx);
+    const price=isUsd?(link.dataset.from==="true"?"from ":"")+"USD "+wholeMoney.format(amount)+" / approximately UGX "+wholeMoney.format(amount*rate):"UGX "+wholeMoney.format(amount)+" / approximately USD "+decimalMoney.format(amount/rate);
+    link.href="https://wa.me/256787915191?text="+encodeURIComponent("Hello PASTRY QUIN, I’m interested in "+link.dataset.class+" ("+price+"). Please share registration details.");
+  });
+}
+async function updateExchangeRate(){
+  if(!rateLabel||rateLabel.closest("[hidden]"))return;
+  try{
+    const response=await fetch(RATE_URL,{cache:"no-store"});
+    if(!response.ok)throw new Error("Rate unavailable");
+    const data=await response.json(),rate=Number(data?.rates?.UGX);
+    if(data?.result!=="success"||!Number.isFinite(rate)||rate<=0)throw new Error("Invalid rate");
+    renderCurrencyPrices(rate);
+    rateLabel.textContent="Approximate conversions · 1 USD = UGX "+decimalMoney.format(rate);
+    if(data.time_last_update_utc)rateLabel.title="Rate updated "+new Date(data.time_last_update_utc).toLocaleDateString();
+  }catch(error){
+    rateLabel.textContent="Live currency equivalents are temporarily unavailable. Listed fees remain valid.";
+    document.querySelectorAll(".usd-equivalent").forEach(node=>{node.textContent="";node.hidden=true;});
+  }
+}
 updateExchangeRate();
 
 const gallerySlides = [
