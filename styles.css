@@ -1627,3 +1627,21 @@ body .classes-foot .classes-note .class-contact-button:hover{background:#39251f;
   body #cookbook-checkout .checkout-actions{padding-inline:24px}
   body #recipes .cookbook-teaser{gap:32px;padding:35px}
 }
+
+
+/* The cookbook section has a single composition; reset the legacy two-column
+   section grid so the two-column teaser spans the whole page, not one track. */
+body #recipes.section:not([hidden]){
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;
+  justify-items:center;align-items:center
+}
+body #recipes .cookbook-teaser{min-width:0;width:100%}
+body #recipes .cookbook-launch-details{min-width:0}
+@media(min-width:901px){
+  body #recipes.section:not([hidden]){padding-block:clamp(24px,4vh,58px)}
+  body #recipes .cookbook-teaser{padding-block:clamp(28px,5vh,64px)}
+  body #recipes .cookbook-object .cookbook-cover{
+    width:clamp(235px,min(25vw,43svh),330px)
+  }
+  body #recipes .cookbook-object .cover-title>b{font-size:clamp(42px,min(4.1vw,8svh),58px)}
+}
