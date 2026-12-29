@@ -1,13 +1,15 @@
 const menuButton=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".nav");
 if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰"}));}
-const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN"};
+const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN",checkout:"Cookbook Checkout — PASTRY QUIN"};
 const params=new URLSearchParams(location.search);
 const page=params.get("page")||"home";
-const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",gallery:"gallery",process:"process"};
+const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",gallery:"gallery",process:"process",checkout:"cookbook-checkout"};
 document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home","","founder-story"].includes(section.id):section.id!==sectionByPage[page]});
 if(!pageNames[page]){history.replaceState(null,"",location.pathname+"?page=home");}
 document.title=pageNames[page]||pageNames.home;
+if(page==="checkout"){const robotTag=document.createElement("meta");robotTag.name="robots";robotTag.content="noindex, nofollow";document.head.append(robotTag);}
+
 document.querySelectorAll(".header .nav a").forEach(link=>{if(new URL(link.href,location.href).searchParams.get("page")===page)link.setAttribute("aria-current","page");});
 const category=params.get("category");
 const categorySelect=document.getElementById("category");

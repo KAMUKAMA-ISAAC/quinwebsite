@@ -121,6 +121,42 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
 </section><section class="section" id="gallery"><div class="section-head"><div><h2>Gallery</h2></div></div><div class="gallery gallery-all"><figure><img src="images/gallery/cake-display.webp" alt="Celebration cakes on pedestals surrounded by colourful flowers" loading="lazy"></figure><figure><img src="images/gallery/christmas-cakes.webp" alt="Parvin adding finishing touches to Christmas gift and tree cakes" loading="lazy"></figure><figure><img src="images/gallery/woodland-cakes.webp" alt="Parvin beside woodland cakes with bark textures and white flowers" loading="lazy"></figure><figure><img src="images/gallery/baking-class.webp" alt="Bakers working with sponge cakes in a Pastry Quin class" loading="lazy"></figure><figure><img src="images/gallery/suitcase-cake.webp" alt="Parvin beside a tiered cake with a suitcase base and woven basket topper" loading="lazy"></figure><figure><img src="images/gallery/pink-castle-cake.webp" alt="Parvin beside a pink castle cake perched on a cloud" loading="lazy"></figure><figure><img src="images/gallery/lemon-cake.webp" alt="Parvin beside a tiered cake decorated with lemons" loading="lazy"></figure><figure><img src="images/gallery/white-tiered-cake.webp" alt="Parvin beside a tall white cake with floral details" loading="lazy"></figure><figure><img src="images/sculptural-cake.webp" alt="Sculptural ivory cake with woodland bark, moss and white flowers" loading="lazy"></figure></div></section><section class="process section" id="process"><div><h2>How to Order</h2></div><div class="steps"><article><i>01</i><h3>Share your occasion</h3><p>Share your date, guest count, inspiration and the kind of cake you're imagining.</p></article><article><i>02</i><h3>Choose your design</h3><p>We'll talk flavours, size, design and the details that make it personal.</p></article><article><i>03</i><h3>Collection or delivery</h3><p>We prepare your cake with care and confirm collection or delivery arrangements.</p></article></div></section>
 <section class="order section" id="order"><div><h2>Order a Cake</h2><div class="contact"><a href="https://wa.me/256787915191"><small>WHATSAPP</small><b>+256 787 915 191</b></a><div><small>LOCATION</small><b>Kampala, Uganda</b></div></div></div>
 <form id="orderForm"><div class="field-row"><label>Name<input name="name" required autocomplete="name"></label><label>Phone / WhatsApp<input name="phone" type="tel" required autocomplete="tel" placeholder="+256"></label></div><div class="field-row"><label>Cake type<select name="category" id="category"><option value="">Choose an occasion</option><option>Wedding cakes</option><option>Introduction cakes</option><option>Birthday cakes</option><option>Custom creations</option><option>Other occasions</option></select></label><label>Event date<input name="date" type="date" required></label></div><div class="field-row"><label>Servings<input name="servings" placeholder="e.g. 30 people"></label><label>Flavour<input name="flavour" placeholder="e.g. Vanilla"></label></div><label>Cake details<textarea name="details" rows="4" placeholder="Design, colours, delivery location"></textarea></label><button class="button dark submit" type="submit">Send via WhatsApp</button><p class="form-note" id="contactMethodNote">Your enquiry opens in WhatsApp.</p><p class="form-status" role="status"></p></form></section>
+<section class="section cookbook-checkout" id="cookbook-checkout" hidden aria-labelledby="checkoutTitle">
+  <div class="checkout-top">
+    <a class="checkout-back" href="?page=bake"><span aria-hidden="true">‹</span> Back to Bake at Home</a>
+    <h2 id="checkoutTitle">Checkout</h2>
+    <p class="checkout-preview-note" role="status">Preview only. Payments are not connected yet.</p>
+  </div>
+  <div class="checkout-grid">
+    <div class="checkout-details">
+      <div class="checkout-panel">
+        <h3>Contact details</h3>
+        <label for="previewEmail">Email address</label>
+        <input id="previewEmail" type="email" placeholder="Your email address" autocomplete="off" disabled>
+        <p class="checkout-field-note">Your cookbook access will be sent to this email after payment.</p>
+      </div>
+      <div class="checkout-panel">
+        <fieldset class="checkout-payments">
+          <legend>Payment method</legend>
+          <label class="checkout-method"><input type="radio" name="previewPayment" value="mtn" checked><span class="checkout-method-icon mtn-mark" aria-hidden="true">MTN</span><span>MTN Mobile Money</span></label>
+          <label class="checkout-method"><input type="radio" name="previewPayment" value="airtel"><span class="checkout-method-icon airtel-mark" aria-hidden="true">airtel</span><span>Airtel Money</span></label>
+          <label class="checkout-method"><input type="radio" name="previewPayment" value="card"><span class="checkout-method-icon card-mark" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="28" height="20" rx="2"/><path d="M1 8h28M5 15h6"/></svg></span><span>Debit or credit card<small>Visa · Mastercard</small></span></label>
+        </fieldset>
+        <p class="checkout-field-note">Payment details will be entered securely through our payment provider once connected.</p>
+      </div>
+    </div>
+    <aside class="checkout-summary" aria-labelledby="summaryTitle">
+      <h3 id="summaryTitle">Order summary</h3>
+      <div class="checkout-book">
+        <div class="checkout-mini-cover" aria-hidden="true"><span>PASTRY QUIN</span><strong>From My<br>Kitchen<br>to Yours</strong><small>TASTE ROYALTY</small></div>
+        <div><h4>From My Kitchen to Yours</h4><p>Digital cookbook</p></div>
+      </div>
+      <dl class="checkout-totals"><div><dt>Cookbook price</dt><dd>To be announced</dd></div><div class="checkout-total"><dt>Total</dt><dd>Price pending</dd></div></dl>
+      <button type="button" class="button dark checkout-pay-button" disabled>Continue to payment</button>
+      <p class="checkout-field-note checkout-protected"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg> Payment will be enabled at launch.</p>
+    </aside>
+  </div>
+</section>
 </main>
 <footer>
   <div class="footer-content">
