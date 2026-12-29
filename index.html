@@ -108,11 +108,11 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
 </section>
 <section class="recipes section" id="recipes" aria-label="From My Kitchen to Yours">
   <div class="cookbook-teaser">
-    <div class="cookbook-cover" aria-label="From My Kitchen to Yours by Parvin Ntale">
+    <div class="cookbook-object"><div class="cookbook-cover" aria-label="From My Kitchen to Yours by Parvin Ntale">
       <span class="cover-publisher">PASTRY QUIN</span>
-      <strong class="cover-title"><span>From My</span><b>Kitchen</b><em>to Yours</em></strong>
+      <strong class="cover-title"><span>From My</span><b>Kitchen</b><i>to</i><b class="cover-yours">Yours</b></strong>
       <small class="cover-author">PARVIN NTALE</small>
-    </div>
+    </div></div>
     <div class="cookbook-launch-details">
       <p class="coming-soon">Coming soon</p>
       <p class="cookbook-launch-price">USD 350</p>
@@ -150,11 +150,11 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
       <div class="checkout-panel">
         <fieldset class="checkout-payments">
           <legend>Payment method</legend>
-          <label class="checkout-method"><input type="radio" name="previewPayment" value="mtn" checked><span class="checkout-method-icon mtn-mark" aria-hidden="true">MTN</span><span>MTN Mobile Money</span></label>
+          <label class="checkout-method"><input type="radio" name="previewPayment" value="mtn"><span class="checkout-method-icon mtn-mark" aria-hidden="true">MTN</span><span>MTN Mobile Money</span></label>
           <label class="checkout-method"><input type="radio" name="previewPayment" value="airtel"><span class="checkout-method-icon airtel-mark" aria-hidden="true">airtel</span><span>Airtel Money</span></label>
           <label class="checkout-method"><input type="radio" name="previewPayment" value="card"><span class="checkout-method-icon card-mark" aria-hidden="true"><span class="card-chip"></span><span class="card-digits">••••</span><span class="card-brand-circles"><i></i><i></i></span></span><span>Debit or credit card<small>Visa · Mastercard</small></span></label>
         </fieldset>
-        <div class="checkout-payment-fields" id="previewMobileFields">
+        <div class="checkout-payment-fields" id="previewMobileFields" hidden>
           <label for="previewMobileNumber" id="previewMobileLabel">MTN mobile money number</label>
           <input id="previewMobileNumber" type="tel" placeholder="+256 7XX XXX XXX" disabled autocomplete="off">
         </div>
@@ -168,13 +168,15 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
     <aside class="checkout-summary" aria-labelledby="summaryTitle">
       <h3 id="summaryTitle">Order summary</h3>
       <div class="checkout-book">
-        <div class="checkout-mini-cover" aria-hidden="true"><span>PASTRY QUIN</span><strong class="cover-title"><span>From My</span><b>Kitchen</b><em>to Yours</em></strong><small>PARVIN NTALE</small></div>
+        <div class="checkout-mini-cover" aria-hidden="true"><span>PASTRY QUIN</span><strong class="cover-title"><span>From My</span><b>Kitchen</b><i>to</i><b class="cover-yours">Yours</b></strong><small>PARVIN NTALE</small></div>
         <div><h4>From My Kitchen to Yours</h4><p>Digital cookbook</p></div>
       </div>
       <dl class="checkout-totals"><div class="checkout-total"><dt>Total</dt><dd>USD 350.00</dd></div></dl>
+    </aside>
+    <div class="checkout-actions">
       <button type="button" class="button dark checkout-pay-button" disabled>Continue to payment</button>
       <p class="checkout-field-note checkout-protected"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg> Payments unavailable.</p>
-    </aside>
+    </div>
   </div>
 </section>
 </main>

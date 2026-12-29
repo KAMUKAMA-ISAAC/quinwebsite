@@ -193,8 +193,8 @@ const previewMethods=document.querySelectorAll('input[name="previewPayment"]');
 const previewMobile=document.getElementById("previewMobileFields"),previewCard=document.getElementById("previewCardFields"),previewLabel=document.getElementById("previewMobileLabel");
 if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
   function syncPreviewPayment(){
-    const selected=document.querySelector('input[name="previewPayment"]:checked')?.value||"mtn";
-    previewMobile.hidden=selected==="card";previewCard.hidden=selected!=="card";
+    const selected=document.querySelector('input[name="previewPayment"]:checked')?.value||"";
+    previewMobile.hidden=selected!=="mtn"&&selected!=="airtel";previewCard.hidden=selected!=="card";
     previewLabel.textContent=selected==="airtel"?"Airtel Money number":"MTN mobile money number";
   }
   previewMethods.forEach(method=>method.addEventListener("change",syncPreviewPayment));

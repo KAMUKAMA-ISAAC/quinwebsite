@@ -1333,3 +1333,91 @@ body .checkout-protected{margin-top:8px;font-size:12px}
  body .checkout-payment-fields{margin-top:10px;padding-top:10px;gap:6px}
  body .checkout-totals{margin:8px 0 12px}
 }
+
+/* Hardcover object: centered cover type, actual depth/spine and visible paper edge. */
+body #recipes .cookbook-object{position:relative;isolation:isolate;display:grid;justify-items:center;align-items:center;max-width:100%;padding:0 12px 7px 0}
+body #recipes .cookbook-object::before{
+  content:"";position:absolute;z-index:-1;inset:8px 1px 3px 8px;border:1px solid #b6a48e;border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(0deg,#e0d1be 0px,#f5ebd9 1px,#f5ebd9 3px);transform:skewY(1.4deg);
+  box-shadow:4px 7px 12px #3524192b
+}
+body #recipes .cookbook-object .cookbook-cover{
+  position:relative;width:clamp(184px,min(31vw,39svh),290px);max-width:100%;padding:24px 18px 24px 18px;
+  border:1px solid #30201a;border-left:6px solid #2c1c17;
+  background:linear-gradient(105deg,#2f1e19 0%,#51372b 9%,#402a23 21%,#39241e 100%);
+  box-shadow:2px 2px 0 #2a1a15,9px 14px 22px #3c291d30
+}
+body #recipes .cookbook-object .cookbook-cover::before{inset:8px 8px 8px 8px;opacity:.55}
+body #recipes .cookbook-object .cookbook-cover::after{inset:12px 12px 12px 12px;opacity:.2}
+body #recipes .cookbook-object .cover-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;gap:0}
+body #recipes .cookbook-object .cover-title>span{font:500 clamp(11px,1.2vw,15px)/1.2 var(--pq-sans);letter-spacing:.17em;text-transform:uppercase;margin:0 0 9px}
+body #recipes .cookbook-object .cover-title>b{font:400 clamp(36px,4.5vw,60px)/.9 var(--pq-serif);letter-spacing:-.035em;color:#fff5e4;display:block}
+body #recipes .cookbook-object .cover-title>i{font:italic 400 clamp(18px,2.3vw,27px)/1 var(--pq-serif);color:#e1cbb2;margin:6px 0 4px}
+body #recipes .cookbook-object .cover-title>b.cover-yours{font-style:italic;color:#fff5e4}
+body #recipes .cookbook-object .cover-publisher,body #recipes .cookbook-object .cover-author{text-align:center;letter-spacing:.19em}
+body .checkout-mini-cover .cover-title>span{margin-bottom:2px}
+body .checkout-mini-cover .cover-title>i{font:italic 400 8px/1 var(--pq-serif);color:#e1cbb2;margin:1px 0}
+body .checkout-mini-cover .cover-title>b.cover-yours{font-style:italic}
+@media(max-width:760px) and (orientation:portrait){
+ body #recipes .cookbook-object .cookbook-cover{width:clamp(142px,min(53vw,30svh),218px);padding:19px 12px}
+ body #recipes .cookbook-object .cover-title>span{font-size:9px;margin-bottom:5px}
+ body #recipes .cookbook-object .cover-title>b{font-size:clamp(31px,9vw,43px)}
+ body #recipes .cookbook-object .cover-title>i{font-size:18px;margin:4px 0 2px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body #recipes .cookbook-object .cookbook-cover{width:clamp(126px,37svh,170px);padding:12px 9px}
+ body #recipes .cookbook-object .cover-title>span{font-size:9px;margin-bottom:5px}
+ body #recipes .cookbook-object .cover-title>b{font-size:30px}
+ body #recipes .cookbook-object .cover-title>i{font-size:16px;margin:3px 0 2px}
+}
+/* Checkout layout: one coherent details panel with progressive payment disclosure. */
+body #cookbook-checkout.section{padding:clamp(22px,3.5vw,44px) max(5%,calc((100% - 1040px)/2)) 40px;background:#f8f3ed}
+body .checkout-top{gap:18px;margin-bottom:23px}
+body .checkout-top h2{font-size:clamp(37px,4.3vw,54px)}
+body .checkout-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"details summary" "details actions";grid-template-rows:auto 1fr;gap:12px 24px;align-items:start}
+body .checkout-details{grid-area:details;display:grid;gap:0;background:#fffdf9;border:1px solid #ded1c4;padding:clamp(18px,2.7vw,30px)}
+body .checkout-details .checkout-panel{border:0;background:transparent;padding:0}
+body .checkout-details .checkout-panel+.checkout-panel{margin-top:24px;padding-top:23px;border-top:1px solid #e4d8cd}
+body .checkout-panel h3,body .checkout-payments legend{font:400 28px/1.12 var(--pq-serif);margin:0 0 16px}
+body .checkout-panel>label,body .checkout-payment-fields label{font-size:14px;margin-bottom:7px}
+body .checkout-panel>input,body .checkout-payment-fields input{min-height:46px;font-size:16px}
+body .checkout-payments{gap:9px}
+body .checkout-payments .checkout-method{min-height:52px;gap:11px;padding:9px 12px;background:#fffdf9;border-color:#dfd3c6}
+body .checkout-payments .checkout-method:has(input:checked){background:#f4ebe0;border-color:#8d7161}
+body .checkout-method input{accent-color:#39251f}
+body .checkout-payment-fields{margin-top:17px;padding-top:17px}
+body .checkout-summary{grid-area:summary;padding:clamp(19px,2.5vw,28px);border:1px solid #ded1c4}
+body .checkout-summary h3{font:400 27px/1.12 var(--pq-serif);margin:0 0 21px}
+body .checkout-book{grid-template-columns:76px minmax(0,1fr);gap:15px;padding-bottom:18px}
+body .checkout-book h4{font-size:23px}
+body .checkout-totals{margin:12px 0 0}
+body .checkout-totals .checkout-total{font:600 17px/1.4 var(--pq-sans);padding:3px 0 0}
+body .checkout-actions{grid-area:actions;width:100%}
+body .checkout-actions .checkout-pay-button{width:100%;min-height:49px;padding:12px 16px;color:#fffdf9;background:#39251f;border-color:#39251f}
+body .checkout-actions .checkout-pay-button:disabled{opacity:.55;cursor:not-allowed}
+body .checkout-actions .checkout-protected{margin-top:9px;font-size:12px}
+@media(max-width:800px){
+ body #cookbook-checkout.section{padding:15px 5% 25px}
+ body .checkout-top{margin-bottom:17px}
+ body .checkout-top h2{font-size:36px}
+ body .checkout-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"summary" "details" "actions";grid-template-rows:auto;gap:13px}
+ body .checkout-summary{padding:15px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+ body .checkout-summary h3{grid-column:1/-1;font-size:22px;margin:0 0 13px}
+ body .checkout-summary .checkout-book{grid-template-columns:46px minmax(0,1fr);padding:0;border:0;gap:9px;min-width:0}
+ body .checkout-summary .checkout-book h4{font-size:19px;line-height:1.05;margin:0 0 3px}
+ body .checkout-summary .checkout-book p{font-size:12px}
+ body .checkout-summary .checkout-totals{margin:0;align-self:center}
+ body .checkout-summary .checkout-total{display:grid;gap:3px;text-align:right;font-size:14px;padding:0}
+ body .checkout-summary .checkout-total dt{font-size:12px;color:#786657;font-weight:400}
+ body .checkout-summary .checkout-mini-cover{padding:4px 2px 4px 3px;gap:3px}
+ body .checkout-summary .checkout-mini-cover .cover-title>b{font-size:9px}
+ body .checkout-summary .checkout-mini-cover .cover-title>span,body .checkout-summary .checkout-mini-cover>span,body .checkout-summary .checkout-mini-cover>small{font-size:3px}
+ body .checkout-summary .checkout-mini-cover .cover-title>i{font-size:6px}
+ body .checkout-details{padding:16px}
+ body .checkout-details .checkout-panel+.checkout-panel{margin-top:17px;padding-top:17px}
+ body .checkout-panel h3,body .checkout-payments legend{font-size:25px;margin-bottom:12px}
+ body .checkout-payments .checkout-method{min-height:48px;font-size:15px;padding:8px 10px}
+ body .checkout-payments{gap:7px}
+ body .checkout-actions .checkout-pay-button{min-height:48px}
+}
+@media(max-width:350px){body .checkout-summary .checkout-book h4{font-size:17px}body .checkout-summary .checkout-total{font-size:13px}}
