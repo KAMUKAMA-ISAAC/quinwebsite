@@ -1184,3 +1184,44 @@ body .checkout-payment-fields input::placeholder{color:#8b7b70}
 body .checkout-card-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body .checkout-card-fields-row label{margin-bottom:8px}
 @media(min-width:901px) and (max-width:1050px){body .header .nav{gap:8px}body .header .nav a{font-size:11px}body .header .header-actions a{padding-inline:9px}}
+
+/* Signature cookbook — editorial photography, tailored typography, subtle clothbound spine. */
+body #recipes{display:block;background:#f8f3ed;min-height:0}
+body #recipes .cookbook-teaser{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  align-items:center;justify-items:center;gap:clamp(30px,7vw,94px);
+  min-height:0;padding:clamp(28px,6vw,78px);background:#eee5db;border:1px solid #dfd2c5;
+  max-width:1040px;margin:0 auto;text-align:center;
+}
+body #recipes .cookbook-cover{
+  position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  align-items:center;justify-items:center;gap:clamp(8px,1.2vw,15px);
+  width:100%;max-width:315px;min-height:0;aspect-ratio:3/4.25;margin:0;
+  padding:clamp(14px,2vw,24px) clamp(12px,1.75vw,22px) clamp(15px,2.1vw,25px) clamp(19px,2.3vw,28px);
+  background:#fbf5e9;color:#412c23;border:1px solid #c5b4a1;
+  border-left:7px solid #51372b;border-radius:2px 4px 4px 2px;
+  box-shadow:5px 5px 0 #d1c0ad,7px 7px 0 #bba690,12px 16px 28px #432c222c;
+  overflow:hidden;
+}
+body #recipes .cookbook-cover::before{content:"";position:absolute;inset:5px 5px 5px 1px;border:1px solid #dacbb8;pointer-events:none;z-index:-1}
+body #recipes .cookbook-cover .cover-publisher{font:600 clamp(9px,1vw,11px)/1.2 var(--pq-sans);letter-spacing:.18em;color:#6b5042}
+body #recipes .cookbook-cover strong{font:400 clamp(39px,4.3vw,55px)/.88 var(--pq-serif);letter-spacing:-.04em;color:#39251f;text-align:center}
+body #recipes .cookbook-cover strong em{font-style:italic;font-weight:400;color:#6a493a}
+body #recipes .cookbook-cover-photo{display:grid;place-items:center;width:100%;min-height:0;height:100%;overflow:hidden;background:#e8d7bf;border:1px solid #d2c2ab}
+body #recipes .cookbook-cover-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%}
+body #recipes .cookbook-cover .cover-author{font:600 clamp(10px,1vw,12px)/1.2 var(--pq-sans);letter-spacing:.19em;color:#51372b}
+body #recipes .cookbook-launch-details{display:grid;justify-items:stretch;align-content:center;gap:13px;width:100%;max-width:290px;text-align:center}
+body #recipes .cookbook-launch-details .coming-soon{font:400 26px/1.15 var(--pq-serif);margin:0;color:#6b5042}
+body #recipes .cookbook-launch-price{margin:0 0 14px;font:400 clamp(42px,4vw,54px)/1 var(--pq-serif);color:#39251f}
+body #recipes .cookbook-launch-details .button{width:100%;min-height:51px}
+body #recipes .cookbook-enquiry{background:transparent;color:#39251f;border-color:#bba99b}
+body .checkout-mini-cover{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;gap:4px;min-height:0;padding:7px 5px 7px 7px;background:#fbf5e9;border-left:3px solid #51372b}
+body .checkout-mini-cover strong{font:400 14px/.9 var(--pq-serif)}
+body .checkout-mini-cover span,body .checkout-mini-cover small{font:600 5px/1 var(--pq-sans);letter-spacing:.07em}
+body .checkout-mini-cover-photo{width:100%;height:100%;min-height:15px;background:url("images/sculptural-cake.webp") center 44% / cover no-repeat;border:1px solid #d2c2ab}
+@media(max-width:760px){
+  body #recipes .cookbook-teaser{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 20px 24px}
+  body #recipes .cookbook-cover{max-width:270px;gap:11px;padding:15px 16px 17px 18px}
+  body #recipes .cookbook-cover strong{font-size:clamp(36px,10vw,46px)}
+  body #recipes .cookbook-launch-details{max-width:340px}
+}
