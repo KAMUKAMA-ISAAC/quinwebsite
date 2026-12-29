@@ -1153,3 +1153,11 @@ body .checkout-protected svg{flex:none}
   body .checkout-panel h3,body .checkout-summary h3,body .checkout-payments legend{font-size:29px;margin-bottom:18px}
 }
 @media(max-width:350px){body .checkout-method-icon{flex-basis:42px}body .checkout-payments .checkout-method{padding:10px;gap:8px;font-size:14px}body .checkout-book{grid-template-columns:72px minmax(0,1fr);gap:13px}}
+
+/* Small debit-card illustration to match the two mobile-money payment tiles. */
+body .checkout-method-icon.card-mark{position:relative;display:block;overflow:hidden;background:linear-gradient(145deg,#253748,#10202e);color:#fff;border:1px solid #172a36;border-radius:4px;box-shadow:0 1px 2px #39251f30}
+body .card-mark .card-chip{position:absolute;left:6px;top:7px;width:10px;height:8px;border-radius:2px;background:linear-gradient(135deg,#f0dcb1,#b99c64);border:1px solid #c7ae7a}
+body .card-mark .card-digits{position:absolute;left:6px;bottom:4px;font:600 7px/1 var(--pq-sans);letter-spacing:1px;color:#f4f0e8}
+body .card-brand-circles{position:absolute;right:4px;bottom:4px;display:flex;align-items:center}
+body .card-brand-circles i{display:block;width:10px;height:10px;border-radius:50%;background:#e7443b}
+body .card-brand-circles i+i{background:#f5b340;margin-left:-4px;opacity:.92}
