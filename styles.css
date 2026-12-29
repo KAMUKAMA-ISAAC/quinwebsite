@@ -1421,3 +1421,26 @@ body .checkout-actions .checkout-protected{margin-top:9px;font-size:12px}
  body .checkout-actions .checkout-pay-button{min-height:48px}
 }
 @media(max-width:350px){body .checkout-summary .checkout-book h4{font-size:17px}body .checkout-summary .checkout-total{font-size:13px}}
+
+/* Align every element to the same optical center of the front cover, not the spine or page edge. */
+body #recipes .cookbook-object .cookbook-cover{
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ text-align:center;padding-inline:18px;
+}
+body #recipes .cookbook-object .cookbook-cover>.cover-publisher,
+body #recipes .cookbook-object .cookbook-cover>.cover-author{
+ display:block;align-self:center;width:100%;margin:0;padding:0 0 0 .19em;
+ text-align:center;white-space:nowrap;line-height:1.25;
+}
+body #recipes .cookbook-object .cookbook-cover>.cover-title{
+ flex:1;align-self:center;width:100%;margin:0;padding:0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+body #recipes .cookbook-object .cover-title>span,
+body #recipes .cookbook-object .cover-title>b,
+body #recipes .cookbook-object .cover-title>i{display:block;width:100%;text-align:center}
+body #recipes .cookbook-object .cover-title>span{padding-left:.17em}
+body .checkout-mini-cover{text-align:center;justify-items:center}
+body .checkout-mini-cover>.cover-title,body .checkout-mini-cover>span,body .checkout-mini-cover>small{width:100%;text-align:center;justify-self:center}
+@media(max-width:760px) and (orientation:portrait){body #recipes .cookbook-object .cookbook-cover{padding-inline:12px}}
+@media(max-height:510px) and (orientation:landscape){body #recipes .cookbook-object .cookbook-cover{padding-inline:9px}}
