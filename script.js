@@ -104,6 +104,8 @@ if (slideImage) {
  const playback = document.getElementById("galleryPlayback");
  const controls = playback.closest(".gallery-slide-controls");
  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+ const thumbnailRail = slideshow.querySelector(".gallery-thumbnails");
+ const thumbnailButtons = [];
  let activeSlide = 0;
  let inView = false;
  let paused = reducedMotion.matches;
@@ -119,6 +121,9 @@ if (slideImage) {
   slideCount.textContent = String(activeSlide + 1).padStart(2, "0") + " / " +
    String(gallerySlides.length).padStart(2, "0");
   slideImage.classList.remove("is-changing");
+  thumbnailButtons.forEach((button,i)=>button.setAttribute("aria-current",String(i===activeSlide)));
+  const selected=thumbnailButtons[activeSlide];
+  if(selected&&thumbnailRail){const railRect=thumbnailRail.getBoundingClientRect(),itemRect=selected.getBoundingClientRect();if(itemRect.left<railRect.left||itemRect.right>railRect.right)thumbnailRail.scrollLeft+=itemRect.left-railRect.left-(railRect.width-itemRect.width)/2;}
   const nextImage = new Image();
   nextImage.src = gallerySlides[(activeSlide + 1) % gallerySlides.length].src;
  }
@@ -147,6 +152,14 @@ if (slideImage) {
   }, 5000);
  }
 
+ if(thumbnailRail){
+  gallerySlides.forEach((slide,index)=>{
+   const button=document.createElement("button"),img=document.createElement("img");
+   button.type="button";button.setAttribute("aria-label","View "+slide.caption);button.setAttribute("aria-current",String(index===0));
+   img.src=slide.src;img.alt="";img.loading="lazy";button.append(img);thumbnailRail.append(button);thumbnailButtons.push(button);
+   button.addEventListener("click",()=>{paused=true;updatePlayback();showSlide(index);});
+  });
+ }
  controls.hidden = false;
  controls.querySelectorAll("[data-slide-step]").forEach(button => {
   button.addEventListener("click", () => {
@@ -163,7 +176,6 @@ if (slideImage) {
  if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {
    inView = entry.isIntersecting;
-   showSlide(0);
    updatePlayback();
   });
   observer.observe(slideshow.querySelector(".gallery-slide-stage"));

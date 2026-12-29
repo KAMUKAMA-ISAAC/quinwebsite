@@ -1007,3 +1007,74 @@ body .hero.pq-opening::before{
   body .pq-opening .hero-photo img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   body .hero.pq-opening::before{height:clamp(35px,7vh,68px)}
 }
+
+/* Gallery — balanced editorial image display, generous spacing and a usable thumbnail strip. */
+body .pq-gallery-showcase{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "social" "slideshow" "foot";
+  gap:20px;justify-items:stretch;align-items:center;max-width:none;
+  background:#f8f3ed;padding:clamp(40px,6vw,88px) max(5%,calc((100% - 1140px)/2));
+}
+body .pq-gallery-showcase>.gallery-showcase-heading{grid-area:heading;grid-column:auto;margin:0;justify-content:center;text-align:center}
+body .pq-gallery-showcase>.gallery-showcase-heading h2{font:400 clamp(42px,5vw,66px)/1.05 var(--pq-serif);letter-spacing:-.035em}
+body .pq-gallery-showcase>.gallery-social.social-row{grid-area:social;grid-column:auto;width:auto;margin:0;justify-self:center;padding:0}
+body .pq-gallery-showcase .social-row .social-icons{max-width:none;gap:9px;width:auto}
+body .pq-gallery-showcase .social-row .social-icons a{height:44px;min-height:44px;padding-inline:14px;font-size:14px}
+body .pq-gallery-showcase .gallery-slideshow{
+  grid-area:slideshow;grid-column:auto;width:100%;max-width:none;margin:0;
+  padding:clamp(8px,1.3vw,16px);background:#fffdf9;border:1px solid #e1d5c9;box-shadow:none;
+}
+body .pq-gallery-showcase .gallery-slide-stage{aspect-ratio:4/3;background:#eae1d7;overflow:hidden}
+body .pq-gallery-showcase .gallery-slide-stage img{object-fit:contain;object-position:center}
+body .pq-gallery-showcase .gallery-slide-bar{padding:10px 0 5px;justify-content:center;gap:0}
+body .pq-gallery-showcase .gallery-slide-controls{margin:0;gap:8px}
+body .pq-gallery-showcase .gallery-slide-controls button{width:44px;height:44px;min-height:44px;border:1px solid #d8ccbf;border-radius:2px;color:#39251f;background:transparent;font-size:23px}
+body .pq-gallery-showcase #galleryPlayback{font-size:12px}
+body .pq-gallery-showcase .gallery-slide-controls button:hover{background:#eee5dc}
+body .gallery-thumbnails{display:flex;gap:8px;width:100%;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#c9b9a9 transparent;padding:5px 2px 7px;scroll-snap-type:x proximity}
+body .gallery-thumbnails:empty{display:none}
+body .gallery-thumbnails button{flex:0 0 64px;aspect-ratio:1/1;min-width:0;padding:2px;border:1px solid transparent;background:#eee5dc;cursor:pointer;scroll-snap-align:center}
+body .gallery-thumbnails button img{display:block;width:100%;height:100%;object-fit:cover}
+body .gallery-thumbnails button[aria-current="true"]{border-color:#39251f;background:#fffdf9}
+body .gallery-thumbnails button:focus-visible{outline:2px solid #8d7161;outline-offset:1px}
+body .pq-gallery-showcase>.gallery-showcase-foot{grid-area:foot;grid-column:auto;margin:0;justify-content:center}
+body #gallery{background:#f8f3ed;padding-inline:max(5%,calc((100% - 1260px)/2))}
+body #gallery .section-head{justify-content:center;align-items:center;text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+body #gallery .gallery-all{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1260px;margin:0 auto}
+body #gallery .gallery-all figure{margin:0;min-width:0;padding:5px;background:#fffdf9;border:1px solid #dfd3c6}
+body #gallery .gallery-all img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#ede5dc}
+body #gallery .gallery-all figure:last-child:nth-child(odd){grid-column:1/-1;max-width:calc((100% - 12px)/2);width:100%;justify-self:center}
+@media(min-width:901px){
+  body .pq-gallery-showcase{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading social" "slideshow slideshow" "foot foot";gap:22px 24px}
+  body .pq-gallery-showcase>.gallery-showcase-heading{justify-content:flex-start;text-align:left}
+  body .pq-gallery-showcase>.gallery-social.social-row{justify-self:end}
+  body .pq-gallery-showcase .gallery-slide-stage{aspect-ratio:16/9;max-height:620px}
+  body .gallery-thumbnails{justify-content:center;gap:9px}
+  body .gallery-thumbnails button{flex:0 0 clamp(60px,7vw,95px);aspect-ratio:5/4}
+  body #gallery .gallery-all{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,25px)}
+  body #gallery .gallery-all figure{padding:9px}
+  body #gallery .gallery-all figure:last-child:nth-child(odd){grid-column:auto;max-width:none}
+}
+@media(max-width:520px){
+  body .pq-gallery-showcase{padding-inline:5%;gap:16px}
+  body .pq-gallery-showcase .gallery-slide-stage{aspect-ratio:4/5}
+  body .pq-gallery-showcase .gallery-slide-controls{gap:6px}
+  body .gallery-thumbnails button{flex-basis:55px}
+  body .pq-gallery-showcase>.gallery-showcase-foot .gallery-button{max-width:none;width:100%}
+  body #gallery .gallery-all{gap:9px}
+  body #gallery .gallery-all figure{padding:4px}
+  body #gallery .gallery-all figure:last-child:nth-child(odd){max-width:calc((100% - 9px)/2)}
+}
+@media(prefers-reduced-motion:reduce){body .gallery-slide-stage img{transition:none}}
+/* Left edge: suppress the photograph's dark curtain and use a softly blended colour field instead. */
+body .pq-opening .hero-photo::before{
+  background-image:linear-gradient(90deg,#f7eee3 0%,#e6d8c8 28%,#c9bbae 66%,#b6a89b 100%);
+  background-size:100% 100%;background-position:center;filter:blur(44px);opacity:1;
+}
+body .pq-opening .hero-photo img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 4.5%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.32) 11%,rgba(0,0,0,.72) 16%,#000 22%,#000 86%,rgba(0,0,0,.86) 90%,rgba(0,0,0,.52) 94%,rgba(0,0,0,.16) 98%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,transparent 4.5%,rgba(0,0,0,.08) 7%,rgba(0,0,0,.32) 11%,rgba(0,0,0,.72) 16%,#000 22%,#000 86%,rgba(0,0,0,.86) 90%,rgba(0,0,0,.52) 94%,rgba(0,0,0,.16) 98%,transparent 100%);
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:599px){
+  body .pq-opening .hero-photo::before{background-image:linear-gradient(90deg,#c2b3a4 0%,#c6b7a8 35%,#baa99b 100%);filter:blur(28px)}
+  body .pq-opening .hero-photo img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 4.5%,rgba(0,0,0,.16) 7%,rgba(0,0,0,.65) 11%,#000 17%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,transparent 4.5%,rgba(0,0,0,.16) 7%,rgba(0,0,0,.65) 11%,#000 17%,#000 91%,transparent 100%)}
+}
