@@ -1161,3 +1161,15 @@ body .card-mark .card-digits{position:absolute;left:6px;bottom:4px;font:600 7px/
 body .card-brand-circles{position:absolute;right:4px;bottom:4px;display:flex;align-items:center}
 body .card-brand-circles i{display:block;width:10px;height:10px;border-radius:50%;background:#e7443b}
 body .card-brand-circles i+i{background:#f5b340;margin-left:-4px;opacity:.92}
+
+/* Checkout back navigation: understated, clearly actionable button. */
+body .checkout-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ padding:9px 18px;border:1px solid #c9b7a8;border-radius:3px;background:#fffdf9;
+ color:#39251f;font:500 14px/1.3 var(--pq-sans);text-decoration:none;
+ transition:background .16s,border-color .16s,color .16s;
+}
+body .checkout-back span{font-size:23px;line-height:.8}
+body .checkout-back:hover{background:#39251f;border-color:#39251f;color:#fffdf9;text-decoration:none}
+body .checkout-back:focus-visible{outline:2px solid #9f7b67;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body .checkout-back{transition:none}}
