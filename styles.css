@@ -1504,3 +1504,13 @@ body #classes .physical-programme .programme-closing{border:0;padding:0;margin:0
 body #classes .physical-programme .button{margin-top:auto}
 @media(min-width:901px){body #classes .physical-programme .programme-facts-refined{gap:0 24px}body #classes .programme-facts-refined>div{padding:14px 0}}
 @media(max-width:450px){body #classes .physical-programme .programme-facts-refined{gap:0 15px}body #classes .programme-facts-refined>div{padding:11px 0}body #classes .programme-facts-refined dd{font-size:15px}}
+
+/* A clear, understated contact action under the academy offerings. */
+body .classes-foot{align-items:center}
+body .classes-foot .classes-note .class-contact-button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:130px;
+ padding:10px 19px;border:1px solid #bba99b;border-radius:3px;background:#fffdf9;color:#39251f;
+ font:500 15px/1.25 var(--pq-sans);text-decoration:none;box-shadow:none;
+}
+body .classes-foot .classes-note .class-contact-button:hover{background:#39251f;border-color:#39251f;color:#fffdf9}
+@media(max-width:520px){body .classes-foot .classes-note{width:100%}body .classes-foot .classes-note .class-contact-button{width:100%}}
