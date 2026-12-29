@@ -1225,3 +1225,55 @@ body .checkout-mini-cover-photo{width:100%;height:100%;min-height:15px;backgroun
   body #recipes .cookbook-cover strong{font-size:clamp(36px,10vw,46px)}
   body #recipes .cookbook-launch-details{max-width:340px}
 }
+
+/* A restrained, photo-free signature book cover, composed to fit the first viewport. */
+body #recipes.section{padding:clamp(12px,3vw,32px) max(4%,calc((100% - 1060px)/2));min-height:0}
+body #recipes .cookbook-teaser{
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  gap:clamp(24px,6vw,74px);padding:clamp(18px,3.5vw,44px);min-height:0;
+  max-width:960px;background:#f4ece3;border:1px solid #e5d8ca;
+}
+body #recipes .cookbook-cover{
+  grid-template-rows:auto minmax(0,1fr) auto;gap:14px;
+  width:clamp(180px,min(31vw,39svh),290px);max-width:100%;aspect-ratio:3/4.15;
+  padding:clamp(20px,3vw,33px) 15px clamp(19px,3vw,32px) 20px;
+  background:linear-gradient(115deg,#2e1d19 0%,#432d25 36%,#39241e 100%);
+  color:#f5ead9;border:1px solid #2f201b;border-left:7px solid #2b1b17;
+  border-radius:2px 4px 4px 2px;
+  box-shadow:4px 4px 0 #dbcdbb,6px 6px 0 #b6a28e,9px 12px 22px rgba(43,27,23,.24);
+}
+body #recipes .cookbook-cover::before{inset:9px 9px 9px 5px;border:1px solid #bba28a;opacity:.64}
+body #recipes .cookbook-cover::after{content:"";position:absolute;inset:13px 13px 13px 9px;border:1px solid #bba28a;opacity:.21;pointer-events:none;z-index:-1}
+body #recipes .cookbook-cover .cover-publisher{color:#e9d8c3;font:500 10px/1.25 var(--pq-sans);letter-spacing:.19em}
+body #recipes .cookbook-cover strong{font:400 clamp(34px,4.6vw,57px)/.94 var(--pq-serif);color:#fff5e4;letter-spacing:-.035em;align-self:center}
+body #recipes .cookbook-cover strong em{color:#e0c9af;font-style:italic}
+body #recipes .cookbook-cover .cover-author{color:#e9d8c3;font:500 10px/1.2 var(--pq-sans);letter-spacing:.19em}
+body #recipes .cookbook-launch-details{gap:11px}
+body #recipes .cookbook-launch-details .coming-soon{font:400 25px/1.1 var(--pq-serif)}
+body #recipes .cookbook-launch-price{font:400 clamp(42px,5vw,57px)/1 var(--pq-serif);margin:0 0 10px}
+body #recipes .cookbook-launch-details .button{min-height:46px;padding:10px 18px}
+body .checkout-mini-cover{grid-template-rows:auto minmax(0,1fr) auto;background:#39241e;color:#fff5e4;border:1px solid #a68b73;border-left:3px solid #281916;padding:9px 5px 9px 7px}
+body .checkout-mini-cover strong{font:400 15px/.94 var(--pq-serif);color:#fff5e4;align-self:center}
+body .checkout-mini-cover span,body .checkout-mini-cover small{color:#e9d8c3}
+@media(max-width:760px) and (orientation:portrait){
+  body #recipes.section{padding:10px 4% 16px}
+  body #recipes .cookbook-teaser{grid-template-columns:minmax(0,1fr);padding:clamp(12px,2.2vh,22px) 12px;gap:clamp(13px,2.5vh,22px)}
+  body #recipes .cookbook-cover{width:clamp(142px,min(52vw,30svh),218px);aspect-ratio:3/4.1;gap:8px;padding:19px 12px 19px 15px;border-left-width:5px}
+  body #recipes .cookbook-cover strong{font-size:clamp(29px,8.5vw,42px)}
+  body #recipes .cookbook-cover .cover-publisher,body #recipes .cookbook-cover .cover-author{font-size:8px}
+  body #recipes .cookbook-launch-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:390px}
+  body #recipes .cookbook-launch-details .coming-soon,body #recipes .cookbook-launch-price{grid-column:1/-1}
+  body #recipes .cookbook-launch-details .coming-soon{font-size:20px}
+  body #recipes .cookbook-launch-price{font-size:37px;margin:0 0 4px}
+  body #recipes .cookbook-launch-details .button{font-size:13px;min-height:43px;padding:8px 7px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  body #recipes.section{padding:10px 4%}
+  body #recipes .cookbook-teaser{grid-template-columns:1fr 1fr;padding:10px;gap:14px}
+  body #recipes .cookbook-cover{width:clamp(130px,38svh,180px);padding:15px 10px 15px 14px}
+  body #recipes .cookbook-cover strong{font-size:30px}
+  body #recipes .cookbook-cover .cover-publisher,body #recipes .cookbook-cover .cover-author{font-size:8px}
+  body #recipes .cookbook-launch-price{font-size:37px;margin:0}
+  body #recipes .cookbook-launch-details .coming-soon{font-size:20px}
+  body #recipes .cookbook-launch-details .button{min-height:40px;padding:7px 12px}
+}
