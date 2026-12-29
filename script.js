@@ -55,6 +55,11 @@ const gallerySlides = [
     "caption": "The Pastry Quin cake display"
   },
   {
+    "src": "images/sculptural-cake.webp",
+    "alt": "Sculptural ivory cake with woodland bark, moss and white flowers",
+    "caption": "The woodland sculptural cake"
+  },
+  {
     "src": "images/gallery/christmas-cakes.webp",
     "alt": "Parvin adding finishing touches to Christmas gift and tree cakes",
     "caption": "Christmas cakes"

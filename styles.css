@@ -567,7 +567,7 @@ body .pq-opening .hero-photo{
 }
 body .pq-opening .hero-photo::before,body .pq-opening .hero-photo::after{
   content:"";position:absolute;top:-3%;bottom:-3%;width:51%;z-index:-1;pointer-events:none;
-  background-image:url("images/sculptural-cake.webp");background-repeat:no-repeat;background-size:1000% 100%;
+  background-image:url("images/parvin-ntale.webp");background-repeat:no-repeat;background-size:1000% 100%;
   filter:blur(8px);transform:scaleX(1.05);
 }
 body .pq-opening .hero-photo::before{left:0;background-position:left center}
