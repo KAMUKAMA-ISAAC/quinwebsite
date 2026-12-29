@@ -1277,3 +1277,59 @@ body .checkout-mini-cover span,body .checkout-mini-cover small{color:#e9d8c3}
   body #recipes .cookbook-launch-details .coming-soon{font-size:20px}
   body #recipes .cookbook-launch-details .button{min-height:40px;padding:7px 12px}
 }
+
+/* Book typography: restrained introductory line, a distinctive central title, and italic closing line. */
+body #recipes .cookbook-cover .cover-title,body .checkout-mini-cover .cover-title{display:grid;justify-items:center;align-content:center;align-self:center;gap:0;min-width:0;width:100%;font-weight:400}
+body #recipes .cookbook-cover .cover-title>span{font:500 clamp(12px,1.6vw,17px)/1.15 var(--pq-sans);letter-spacing:.19em;text-transform:uppercase;color:#e4d2bd;margin-bottom:10px}
+body #recipes .cookbook-cover .cover-title>b{font:400 clamp(40px,5vw,64px)/.94 var(--pq-serif);letter-spacing:-.045em;color:#fff5e4}
+body #recipes .cookbook-cover .cover-title>em{font:italic 400 clamp(28px,3.2vw,42px)/1.08 var(--pq-serif);letter-spacing:-.02em;color:#e1cbb2;margin-top:6px}
+body .checkout-mini-cover .cover-title>span{font:500 5px/1.2 var(--pq-sans);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+body .checkout-mini-cover .cover-title>b{font:400 16px/.95 var(--pq-serif);color:#fff5e4}
+body .checkout-mini-cover .cover-title>em{font:italic 400 11px/1.1 var(--pq-serif);color:#e1cbb2;margin-top:2px}
+@media(max-width:760px) and (orientation:portrait){
+ body #recipes .cookbook-cover .cover-title>span{font-size:11px;margin-bottom:7px}
+ body #recipes .cookbook-cover .cover-title>b{font-size:clamp(34px,10vw,45px)}
+ body #recipes .cookbook-cover .cover-title>em{font-size:clamp(23px,6vw,32px);margin-top:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body #recipes .cookbook-cover .cover-title>span{font-size:9px;margin-bottom:5px}
+ body #recipes .cookbook-cover .cover-title>b{font-size:32px}
+ body #recipes .cookbook-cover .cover-title>em{font-size:23px;margin-top:3px}
+}
+/* Compact checkout: reduce empty space, retain comfortably sized interactive controls. */
+body #cookbook-checkout.section{padding:clamp(16px,3vw,30px) max(4%,calc((100% - 1050px)/2)) clamp(24px,4vw,44px);min-height:0}
+body .checkout-top{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+body .checkout-top .checkout-back{margin:0;min-height:40px;padding:8px 13px}
+body .checkout-top h2{font-size:clamp(34px,4.1vw,50px);line-height:1.02;margin:0}
+body .checkout-grid{gap:16px}
+body .checkout-details{gap:12px}
+body .checkout-panel,body .checkout-summary{padding:clamp(16px,2vw,23px)}
+body .checkout-panel h3,body .checkout-summary h3,body .checkout-payments legend{font-size:26px;line-height:1.12;margin:0 0 12px}
+body .checkout-panel>label,body .checkout-payment-fields label{font-size:13px;margin-bottom:6px}
+body .checkout-panel>input,body .checkout-payment-fields input{min-height:43px;padding:9px 12px;font-size:15px;margin:0}
+body .checkout-payments{gap:6px}
+body .checkout-payments .checkout-method{min-height:45px;padding:7px 10px;gap:9px;font-size:15px}
+body .checkout-method-icon{height:28px;flex-basis:44px}
+body .checkout-method small{font-size:11px;margin-top:2px}
+body .checkout-payment-fields{gap:7px;margin-top:12px;padding-top:12px}
+body .checkout-payment-fields label{margin:0}
+body .checkout-card-fields-row{gap:9px}
+body .checkout-card-fields-row label{margin-bottom:6px}
+body .checkout-book{grid-template-columns:68px minmax(0,1fr);gap:14px;padding-bottom:14px}
+body .checkout-book h4{font-size:22px;margin:0 0 4px}
+body .checkout-book p{font-size:13px}
+body .checkout-totals{margin:12px 0 15px}
+body .checkout-totals .checkout-total{border-top:0;margin:0;padding:7px 0;font-size:17px}
+body .checkout-summary .checkout-pay-button{min-height:45px;padding:10px 15px}
+body .checkout-protected{margin-top:8px;font-size:12px}
+@media(max-width:800px){
+ body #cookbook-checkout.section{padding:12px 4% 24px}
+ body .checkout-top{gap:14px;margin-bottom:13px}
+ body .checkout-grid,body .checkout-details{gap:10px}
+ body .checkout-panel,body .checkout-summary{padding:14px}
+ body .checkout-panel h3,body .checkout-summary h3,body .checkout-payments legend{font-size:24px;margin-bottom:10px}
+ body .checkout-book{grid-template-columns:60px minmax(0,1fr);gap:12px;padding-bottom:12px}
+ body .checkout-book h4{font-size:21px}
+ body .checkout-payment-fields{margin-top:10px;padding-top:10px;gap:6px}
+ body .checkout-totals{margin:8px 0 12px}
+}
