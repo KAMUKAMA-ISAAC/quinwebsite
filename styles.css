@@ -1173,3 +1173,14 @@ body .checkout-back span{font-size:23px;line-height:.8}
 body .checkout-back:hover{background:#39251f;border-color:#39251f;color:#fffdf9;text-decoration:none}
 body .checkout-back:focus-visible{outline:2px solid #9f7b67;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body .checkout-back{transition:none}}
+
+/* Sample payment fields appear only for the selected method. They never receive actual payment data. */
+body .checkout-payment-fields{display:grid;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid #e1d5c9}
+body .checkout-payment-fields[hidden]{display:none}
+body .checkout-payment-fields label{font:500 14px/1.4 var(--pq-sans);color:#493a31;display:block}
+body .checkout-payment-fields input{display:block;min-width:0;min-height:46px;width:100%;padding:10px 13px;border:1px solid #d9ccbf;border-radius:2px;background:#fbf8f3;font:400 15px/1.4 var(--pq-sans);color:#39251f;margin:0 0 9px}
+body .checkout-payment-fields input:disabled{opacity:1;cursor:not-allowed}
+body .checkout-payment-fields input::placeholder{color:#8b7b70}
+body .checkout-card-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body .checkout-card-fields-row label{margin-bottom:8px}
+@media(min-width:901px) and (max-width:1050px){body .header .nav{gap:8px}body .header .nav a{font-size:11px}body .header .header-actions a{padding-inline:9px}}

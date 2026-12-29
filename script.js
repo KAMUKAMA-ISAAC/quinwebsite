@@ -1,7 +1,7 @@
 const menuButton=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".nav");
 if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰"}));}
-const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"Bake at Home — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN",checkout:"Cookbook Checkout — PASTRY QUIN"};
+const pageNames={home:"PASTRY QUIN — Taste Royalty",order:"Order a Cake — PASTRY QUIN",contact:"Contact — PASTRY QUIN",classes:"Baking Classes — PASTRY QUIN",bake:"From My Kitchen to Yours — PASTRY QUIN",cakes:"Our Cakes — PASTRY QUIN",story:"Our Founder — PASTRY QUIN",gallery:"Gallery — PASTRY QUIN",process:"How to Order — PASTRY QUIN",checkout:"Cookbook Checkout — PASTRY QUIN"};
 const params=new URLSearchParams(location.search);
 const page=params.get("page")||"home";
 const sectionByPage={order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",gallery:"gallery",process:"process",checkout:"cookbook-checkout"};
@@ -186,4 +186,17 @@ if (slideImage) {
   showSlide(0);
   updatePlayback();
  }
+}
+
+/* Non-live payment preview: select a method to reveal its disabled sample fields. */
+const previewMethods=document.querySelectorAll('input[name="previewPayment"]');
+const previewMobile=document.getElementById("previewMobileFields"),previewCard=document.getElementById("previewCardFields"),previewLabel=document.getElementById("previewMobileLabel");
+if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
+  function syncPreviewPayment(){
+    const selected=document.querySelector('input[name="previewPayment"]:checked')?.value||"mtn";
+    previewMobile.hidden=selected==="card";previewCard.hidden=selected!=="card";
+    previewLabel.textContent=selected==="airtel"?"Airtel Money number":"MTN mobile money number";
+  }
+  previewMethods.forEach(method=>method.addEventListener("change",syncPreviewPayment));
+  syncPreviewPayment();
 }
