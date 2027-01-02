@@ -41,6 +41,17 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
  .pq-opening .opening-actions{gap:6px}
  body .pq-opening .opening-actions a{min-height:44px;padding:8px 12px;font-size:14px}
 }
+</style><style>
+body .pq-bridal dialog.bridal-invitation{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 24px);padding:clamp(20px,4vh,38px);border:1px solid #b9a68b;background:#fffdf8;outline:1px solid #d8cbb8;outline-offset:-8px;overflow:auto}
+body .pq-bridal .bridal-invitation-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+body .pq-bridal .bridal-invitation-content[hidden]{display:none}
+body .pq-bridal .bridal-invitation-content h2{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0;overflow-wrap:anywhere}
+body .pq-bridal .bridal-invitation-content p{margin:0;line-height:1.4}
+body .pq-bridal .bridal-invitation-content form{width:100%;margin:4px 0 0;gap:8px}
+body .pq-bridal .bridal-invitation-action{width:100%;min-height:44px;box-sizing:border-box}
+body .pq-bridal .bridal-invitation-logo{width:48px;height:48px;margin:0}
+body .pq-bridal .bridal-invitation-note{font-size:11px}
+@media(max-height:480px){body .pq-bridal dialog.bridal-invitation{padding:16px 24px}body .pq-bridal .bridal-invitation-content{gap:5px}body .pq-bridal .bridal-invitation-logo{width:32px;height:32px}}
 </style></head>
 <body>
 <header class="header"><a class="brand" href="?page=home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>Pastry Quin</span><small>TASTE ROYALTY</small></span></a><nav class="nav"><a href="?page=home">Home</a><a href="?page=about">About Us</a><a href="?page=order">Order a cake</a><a href="?page=classes">Take a class</a><a href="?page=bake">Bake at Home</a><a href="?page=contact">Contact</a></nav><div class="header-actions">
@@ -175,7 +186,7 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
         <dl class="bridal-pricing">
           <div>
             <dt>Wedding cakes</dt>
-            <dd><strong>UGX 2,000,000 onwards</strong><span>Three-tier cakes, depending on size and design</span></dd>
+            <dd><strong>From UGX 2,000,000</strong><span>Size and design determine the price.</span></dd>
           </div>
           <div>
             <dt>Giveaway cakes</dt>
@@ -197,20 +208,20 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
     <div class="bridal-invitation-content" id="bridalInvitationEntry">
       <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
       <h2 id="bridalInvitationTitle" tabindex="-1">Your invitation</h2>
-      <p>Not just a bride. A Pastry Quin bride.</p>
+      <p>For the bride who refuses to be ordinary.</p>
       <form id="bridalInvitationForm">
         <label for="bridalFirstName">Your first name</label>
         <input id="bridalFirstName" name="firstName" autocomplete="given-name" maxlength="60" required placeholder="First name">
-        <button type="submit" class="button dark bridal-invitation-action">Accept my invitation</button>
+        <button type="submit" class="button dark bridal-invitation-action">Join the Bridal Circle</button>
       </form>
     </div>
     <div class="bridal-invitation-content bridal-welcome" id="bridalInvitationWelcome" hidden>
       <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
       <p class="bridal-welcome-brand">Pastry Quin Bridal Circle</p>
       <h2 id="bridalWelcomeTitle" tabindex="-1">Welcome, <span id="bridalWelcomeName"></span>.</h2>
-      <p class="bridal-welcome-line">For the bride who refuses to be ordinary.</p>
-      <p class="bridal-welcome-copy">Let’s create a cake that reflects your style and your celebration.</p>
-      <a class="button dark bridal-invitation-action" id="bridalWhatsApp" href="https://wa.me/256787915191" target="_blank" rel="noopener noreferrer">Start my bridal enquiry</a>
+      <p class="bridal-welcome-line">You are a Pastry Quin Bride.</p>
+      
+      <a class="button dark bridal-invitation-action" id="bridalWhatsApp" href="https://wa.me/256787915191" target="_blank" rel="noopener noreferrer">Begin My Bridal Journey</a>
       <p class="bridal-invitation-note">Enquire via WhatsApp. Bookings are confirmed separately.</p>
     </div>
   </dialog>
