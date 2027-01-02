@@ -5,7 +5,7 @@ const pageNames={home:"PASTRY QUIN — Taste Royalty",about:"About Us — PASTRY
 const params=new URLSearchParams(location.search);
 const page=params.get("page")||"home";
 const sectionByPage={about:"about-us",bridal:"bridal-circle",order:"order",contact:"order",classes:"classes",bake:"recipes",cakes:"collections",story:"founder-story",leadership:"company-leadership",gallery:"gallery",process:"process",checkout:"cookbook-checkout"};
-document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home","","about-us","founder-story"].includes(section.id):page==="about"?!["about-us","founder-story","company-leadership"].includes(section.id):section.id!==sectionByPage[page]});
+document.querySelectorAll("main>section").forEach(section=>{section.hidden=page==="home"?!["home","","about-us","founder-story","company-leadership"].includes(section.id):page==="about"?!["about-us","founder-story","company-leadership"].includes(section.id):section.id!==sectionByPage[page]});
 if(!pageNames[page]){history.replaceState(null,"",location.pathname+"?page=home");}
 document.title=pageNames[page]||pageNames.home;
 if(page==="checkout"){const robotTag=document.createElement("meta");robotTag.name="robots";robotTag.content="noindex, nofollow";document.head.append(robotTag);}
