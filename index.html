@@ -141,6 +141,94 @@ body .pq-header .menu-toggle {display:none}
 }
 @media(prefers-reduced-motion:reduce){body .pq-header .menu-toggle:before,body .pq-header .menu-toggle:after {transition:none}}
 </style>
+<style>
+/* Desktop editorial alignment for the three company sections only. */
+@media(min-width:901px){
+  body #about-us.section,
+  body #founder-story,
+  body #company-leadership.section{
+    --company-width:1060px;
+    --company-space:clamp(54px,5.5vw,80px);
+    --company-heading:clamp(42px,4.1vw,58px);
+    --company-heading-gap:clamp(30px,3.2vw,44px);
+    --company-column-gap:clamp(42px,6vw,76px);
+    padding-inline:max(6%,calc((100% - var(--company-width))/2));
+    padding-block:var(--company-space);
+  }
+  body #about-us #aboutTitle,
+  body #founder-story #founderTitle,
+  body #company-leadership #leadershipTitle{
+    font:400 var(--company-heading)/1.08 var(--pq-serif);
+    letter-spacing:-.035em;
+    color:#39251f;
+    text-align:center;
+    margin:0 0 var(--company-heading-gap);
+  }
+  body #about-us .about-inner{width:100%;max-width:var(--company-width);margin-inline:auto}
+  body #about-us .about-composition{
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    align-items:center;
+    gap:var(--company-column-gap);
+    margin-inline:auto;
+  }
+  body #about-us .about-photograph{
+    width:100%;max-width:none;margin:0;aspect-ratio:4/5;align-self:center;
+  }
+  body #about-us .about-copy{width:100%;max-width:none;margin:0;text-align:left}
+  body #about-us .about-copy p{
+    font:400 17px/1.72 var(--pq-sans);margin:0 0 18px;
+  }
+  body #about-us .about-copy p:last-child{margin-bottom:0}
+  body #founder-story{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    align-items:center;
+    justify-content:center;
+    gap:var(--company-column-gap);
+    padding-top:calc(var(--company-space) + var(--company-heading) * 1.08 + var(--company-heading-gap));
+  }
+  body #founder-story #founderTitle{
+    position:absolute;top:var(--company-space);left:6%;right:6%;margin:0;
+  }
+  body #founder-story .founder-frame{
+    width:100%;max-width:none;margin:0;align-self:center;justify-self:stretch;box-sizing:border-box;
+  }
+  body #founder-story .founder-copy{
+    width:100%;max-width:none;margin:0;padding:0;justify-self:stretch;text-align:left;
+  }
+  body #founder-story .founder-copy h3{
+    font:400 32px/1.15 var(--pq-serif);margin:0 0 21px;color:#39251f;
+  }
+  body #founder-story .founder-copy>p:not(.eyebrow){
+    font:400 17px/1.68 var(--pq-sans);color:#55473d;margin:0 0 17px;
+  }
+  body #founder-story .founder-copy>p:last-child{margin-bottom:0}
+  body #company-leadership .leadership-inner{width:100%;max-width:760px;margin:0 auto}
+  body #company-leadership .leadership-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(48px,6vw,90px);max-width:720px;margin:0 auto;align-items:start;
+  }
+  body #company-leadership .leadership-person{
+    width:100%;margin:0 auto;min-width:0;text-align:center;
+    display:grid;grid-template-rows:auto auto auto 1fr;justify-items:center;
+  }
+  body #company-leadership .leadership-portrait{
+    width:100%;max-width:220px;aspect-ratio:4/5;margin:0 auto 18px;
+  }
+  body #company-leadership .leadership-person h3{
+    font:400 30px/1.12 var(--pq-serif);text-align:center;margin:0 0 9px;
+  }
+  body #company-leadership .leadership-role{
+    min-height:46px;width:100%;text-align:center;justify-content:flex-start;
+    font:600 12px/1.5 var(--pq-sans);letter-spacing:.055em;margin:0 0 14px;
+  }
+  body #company-leadership .leadership-bio{
+    max-width:310px;width:100%;font:400 16px/1.65 var(--pq-sans);
+    text-align:left;margin:0 auto;
+  }
+}
+</style>
 </head>
 <body>
 <header class="header pq-header">
