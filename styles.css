@@ -1671,3 +1671,99 @@ body #recipes .cookbook-launch-details{min-width:0}
     background:#f6eee4;border-radius:50%;padding:4px;filter:none
   }
 }
+
+
+/* Desktop gallery: one centered visual axis, matching gutters and evenly sized images. */
+@media (min-width: 901px) {
+  body .pq-gallery-showcase {
+    grid-template-columns: minmax(0, 840px);
+    grid-template-areas: "social" "heading" "slideshow" "foot";
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(50px, 5.5vw, 80px) 6%;
+  }
+  body .pq-gallery-showcase > .gallery-social.social-row,
+  body .pq-gallery-showcase > .gallery-showcase-heading,
+  body .pq-gallery-showcase > .gallery-showcase-foot {
+    width: 100%;
+    margin: 0;
+    justify-self: center;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  body .pq-gallery-showcase > .gallery-showcase-heading h2 {
+    margin: 0;
+  }
+  body .pq-gallery-showcase .gallery-slideshow {
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid #dfd3c6;
+    background: #fffdf9;
+  }
+  body .pq-gallery-showcase .gallery-slide-stage {
+    aspect-ratio: 5 / 4;
+    max-height: none;
+  }
+  body .pq-gallery-showcase .gallery-slide-stage img {
+    object-position: center;
+  }
+  body .pq-gallery-showcase .gallery-slide-bar {
+    justify-content: center;
+  }
+  body .pq-gallery-showcase .gallery-thumbnails {
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0 0;
+  }
+  body .pq-gallery-showcase .gallery-thumbnails button {
+    flex: 1 1 0;
+    max-width: 76px;
+    aspect-ratio: 1 / 1;
+  }
+  body #gallery.section {
+    padding: clamp(48px, 5vw, 76px) 6% clamp(60px, 7vw, 96px);
+  }
+  body #gallery .section-head {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto 38px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  body #gallery .section-head h2 {
+    margin: 0;
+  }
+  body #gallery .gallery-all {
+    display: grid;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.2vw, 30px);
+    align-items: stretch;
+  }
+  body #gallery .gallery-all figure {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #dfd3c6;
+    background: #fffdf9;
+    overflow: hidden;
+  }
+  body #gallery .gallery-all img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+  }
+}
