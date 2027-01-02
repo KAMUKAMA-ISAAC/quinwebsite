@@ -52,6 +52,19 @@ body .pq-bridal .bridal-invitation-action{width:100%;min-height:44px;box-sizing:
 body .pq-bridal .bridal-invitation-logo{width:48px;height:48px;margin:0}
 body .pq-bridal .bridal-invitation-note{font-size:11px}
 @media(max-height:480px){body .pq-bridal dialog.bridal-invitation{padding:16px 24px}body .pq-bridal .bridal-invitation-content{gap:5px}body .pq-bridal .bridal-invitation-logo{width:32px;height:32px}}
+</style><style>
+body .pq-bridal .bridal-details{text-align:center;max-width:540px}
+body .pq-bridal .bridal-intro{max-width:440px;margin:0 auto 24px;line-height:1.55;font-size:16px}
+body .pq-bridal .bridal-section-label{font:400 25px/1.15 var(--pq-serif);color:#39251f;margin:0 0 10px}
+body .pq-bridal .bridal-pricing{margin:0 0 24px;border-top:1px solid #d9c7b5;border-bottom:1px solid #d9c7b5}
+body .pq-bridal .bridal-pricing>div{display:grid;grid-template-columns:1fr;gap:4px;padding:13px 8px;text-align:center}
+body .pq-bridal .bridal-pricing dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+body .pq-bridal .bridal-pricing dd{text-align:center;margin:0}
+body .pq-bridal .bridal-pricing dd strong{font:400 clamp(23px,3vw,30px)/1.15 var(--pq-serif)}
+body .pq-bridal .bridal-planning{padding:17px 14px;background:#f8f3eb;border:1px solid #e0d4c8}
+body .pq-bridal .bridal-planning .bridal-enquiry-copy{margin:0 auto 12px;font-size:14px;line-height:1.4}
+body .pq-bridal .bridal-planning ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+body .pq-bridal .bridal-enquiry{margin-top:16px}
 </style></head>
 <body>
 <header class="header"><a class="brand" href="?page=home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>Pastry Quin</span><small>TASTE ROYALTY</small></span></a><nav class="nav"><a href="?page=home">Home</a><a href="?page=about">About Us</a><a href="?page=order">Order a cake</a><a href="?page=classes">Take a class</a><a href="?page=bake">Bake at Home</a><a href="?page=contact">Contact</a></nav><div class="header-actions">
@@ -182,8 +195,8 @@ body .pq-bridal .bridal-invitation-note{font-size:11px}
         <img src="images/sculptural-cake.webp" width="1024" height="1536" loading="lazy" alt="Sculptural Pastry Quin cake with ivory tiers, woodland textures and white flowers">
       </figure>
       <div class="bridal-details">
-        <p class="bridal-intro">We create bespoke introduction and wedding cakes to suit different budgets. Each cake is priced according to its size, design and flavour.</p>
-        <dl class="bridal-pricing">
+        <p class="bridal-intro">Bespoke introduction and wedding cakes, tailored to your celebration and budget. Pricing reflects size, design and flavour.</p>
+        <h3 class="bridal-section-label">Our wedding collection</h3><dl class="bridal-pricing">
           <div>
             <dt>Wedding cakes</dt>
             <dd><strong>From UGX 2,000,000</strong><span>Size and design determine the price.</span></dd>
@@ -197,7 +210,7 @@ body .pq-bridal .bridal-invitation-note{font-size:11px}
             <dd>Include champagne and fireworks</dd>
           </div>
         </dl>
-        <p class="bridal-enquiry-copy">Kindly share your budget, reference photo, venue and estimated guest number so we can recommend the right cake size.</p>
+        <div class="bridal-planning"><h3 class="bridal-section-label">Let’s plan your cake</h3><p class="bridal-enquiry-copy">Share your celebration details so we can recommend the ideal cake size.</p><ul><li>Budget</li><li>Reference photo</li><li>Venue</li><li>Estimated guest count</li></ul></div>
         <a class="button dark bridal-enquiry" id="bridalJoin" aria-haspopup="dialog" aria-controls="bridalInvitation" href="https://wa.me/256787915191?text=Hello%20Pastry%20Quin%2C%20I%20would%20love%20to%20be%20part%20of%20the%20Pastry%20Quin%20Bridal%20Circle.%0A%0ABudget%3A%0AVenue%3A%0AEstimated%20guest%20number%3A%0AReference%20photo%3A%20I%20will%20attach%20it%20here." target="_blank" rel="noopener noreferrer">Join the Bridal Circle</a>
       </div>
     </div>
