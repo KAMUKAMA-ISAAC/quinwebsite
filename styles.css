@@ -1922,3 +1922,124 @@ body .pq-leadership .leadership-bio {
   body .pq-leadership .leadership-portrait { margin-bottom: 19px; }
   body .pq-leadership .leadership-role { min-height: 0; margin-bottom: 13px; }
 }
+
+
+/* Bridal Circle — genuine wedding photography, a composed price list and a single enquiry action. */
+body .pq-opening .opening-actions .opening-bridal {
+  border-color: #8b6e5d;
+  background: #f0e5da;
+  color: #39251f;
+}
+@media (hover:hover) {
+  body .pq-opening .opening-actions .opening-bridal:hover {
+    background: #594036;
+    color: #fffdf9;
+    border-color: #594036;
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) and (orientation: portrait) {
+  body .pq-opening .opening-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body #bridal-circle.section {
+  background: #fbf8f3;
+  padding: clamp(40px, 5vw, 72px) 6% clamp(52px, 6vw, 84px);
+}
+body .pq-bridal .bridal-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+body .pq-bridal .bridal-heading {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+}
+body .pq-bridal #bridalTitle {
+  font: 400 clamp(40px, 5.2vw, 68px)/1.04 var(--pq-serif);
+  letter-spacing: -.035em;
+  color: #39251f;
+  margin: 0 0 14px;
+}
+body .pq-bridal .bridal-heading p {
+  font: italic 400 clamp(21px, 2.8vw, 30px)/1.2 var(--pq-serif);
+  color: #806455;
+  margin: 0;
+}
+body .pq-bridal .bridal-composition {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+body .pq-bridal .bridal-photo {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e7ddd3;
+}
+body .pq-bridal .bridal-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 73%;
+}
+body .pq-bridal .bridal-details { min-width: 0; }
+body .pq-bridal .bridal-intro,
+body .pq-bridal .bridal-enquiry-copy {
+  font: 400 17px/1.65 var(--pq-sans);
+  color: #55473d;
+  margin: 0;
+  text-wrap: pretty;
+}
+body .pq-bridal .bridal-pricing {
+  margin: 24px 0;
+  border-top: 1px solid #e0d4c8;
+}
+body .pq-bridal .bridal-pricing > div {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e0d4c8;
+}
+body .pq-bridal .bridal-pricing dt {
+  color: #39251f;
+  font: 500 16px/1.4 var(--pq-sans);
+}
+body .pq-bridal .bridal-pricing dd {
+  margin: 0;
+  color: #55473d;
+  font: 400 16px/1.4 var(--pq-sans);
+  text-align: right;
+}
+body .pq-bridal .bridal-pricing dd strong {
+  font: 500 clamp(19px, 2vw, 24px)/1.2 var(--pq-serif);
+  color: #39251f;
+  letter-spacing: -.015em;
+}
+body .pq-bridal .bridal-pricing dd span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #806455;
+}
+body .pq-bridal .bridal-enquiry {
+  margin-top: 22px;
+  min-height: 52px;
+  padding: 13px 28px;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  body .pq-bridal .bridal-inner { max-width: 520px; }
+  body .pq-bridal .bridal-composition { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  body .pq-bridal .bridal-photo { aspect-ratio: 5 / 6; }
+  body .pq-bridal .bridal-intro, body .pq-bridal .bridal-enquiry-copy { font-size: 16px; }
+  body .pq-bridal .bridal-enquiry { width: 100%; }
+}
+@media (max-width: 370px) {
+  body .pq-bridal .bridal-pricing > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  body .pq-bridal .bridal-pricing dd { text-align: left; }
+}
