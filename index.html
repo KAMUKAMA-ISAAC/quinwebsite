@@ -229,7 +229,18 @@ body .pq-header .menu-toggle {display:none}
   }
 }
 </style>
-<style>body .pq-bridal #bridalInvitationForm{display:grid;text-align:left;gap:5px}body .pq-bridal #bridalInvitationForm label{font-size:13px;margin:0}body .pq-bridal #bridalInvitationForm input{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border:1px solid #d8cbb8;background:#fffdf9;color:#39251f;border-radius:3px}body .pq-bridal #bridalInvitationForm button{margin-top:8px}body .pq-bridal .bridal-welcome{padding:12px 0;gap:16px}</style></head>
+<style>body .pq-bridal #bridalInvitationForm{display:grid;text-align:left;gap:5px}body .pq-bridal #bridalInvitationForm label{font-size:13px;margin:0}body .pq-bridal #bridalInvitationForm input{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border:1px solid #d8cbb8;background:#fffdf9;color:#39251f;border-radius:3px}body .pq-bridal #bridalInvitationForm button{margin-top:8px}body .pq-bridal .bridal-welcome{padding:12px 0;gap:16px}</style>
+<style>
+body .pq-bridal #bridalInvitation{box-sizing:border-box;max-width:calc(100vw - 24px);margin:auto}
+body .pq-bridal #bridalInvitation .bridal-invitation-content{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+body .pq-bridal #bridalInvitationForm{width:100%;min-width:0;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr);gap:6px}
+body .pq-bridal #bridalInvitationForm>*{min-width:0;max-width:100%;box-sizing:border-box}
+body .pq-bridal #bridalInvitationForm input{display:block;width:100%;min-width:0;max-width:100%;height:46px;margin:0;font-size:16px}
+body .pq-bridal #bridalInvitationForm input[type=date]{appearance:none;-webkit-appearance:none;text-align:left;min-inline-size:0}
+body .pq-bridal #bridalInvitationForm input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+body .pq-bridal #bridalInvitation .bridal-invitation-action{white-space:normal;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+@media(max-width:600px){body .pq-bridal #bridalInvitation{width:calc(100% - 24px);padding:22px 20px;max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden}body .pq-bridal #bridalInvitationForm label{margin-top:3px}}
+</style></head>
 <body>
 <header class="header pq-header">
   <a class="brand" href="?page=home" aria-label="Pastry Quin home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a>
