@@ -282,7 +282,18 @@ body .pq-opening .opening-actions a:nth-child(2){background:#D8C5B1;color:#49332
 body .pq-opening .opening-actions a:nth-child(3){background:#725244;color:#FFF8EE;border-color:#725244}
 body .pq-opening .opening-actions a:nth-child(4){background:#F2E9DE;color:#493327;border-color:#CBB9A6}
 @media(hover:hover){body .pq-opening .opening-actions a:hover{filter:brightness(.96)}}
-</style></head>
+</style><style>
+/* Approved homepage polish */
+body .pq-opening .hero-photo img{filter:brightness(1.09) contrast(.98) saturate(1.03);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 84%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 84%,transparent 100%)}
+body .pq-opening h1 em{color:#984d53}
+body .pq-opening .opening-actions a{box-shadow:0 3px 0 #39251f35,0 5px 9px #39251f20,inset 0 1px 1px #ffffff70;transition:transform .16s ease,box-shadow .16s ease;filter:none}
+body .pq-opening .opening-actions a:active{transform:translateY(-3px);box-shadow:0 6px 0 #39251f35,0 9px 14px #39251f26}
+@media(hover:hover){body .pq-opening .opening-actions a:hover{transform:translateY(-3px);filter:none;box-shadow:0 6px 0 #39251f35,0 9px 14px #39251f26}}
+@media(max-width:1199px){body .pq-header .menu-toggle[aria-expanded="false"]:before{transform:translate(-50%,-6px);box-shadow:0 5px 0 #39251f,0 10px 0 #39251f}body .pq-header .menu-toggle[aria-expanded="false"]:after{opacity:0}}
+@media(max-width:900px) and (orientation:portrait),(max-width:599px){body .hero.pq-opening{padding-top:0;gap:4px;grid-template-rows:minmax(0,1fr) auto}body .pq-opening h1{display:block;text-align:center;font-size:clamp(30px,8vw,44px);margin:0 0 10px;line-height:1.05}body .pq-opening .hero-photo img{object-fit:contain;object-position:center top}body .pq-opening .opening-actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){body .pq-opening .opening-actions a{transition:none}body .pq-opening .opening-actions a:active,body .pq-opening .opening-actions a:hover{transform:none}}
+</style>
+</head>
 <body>
 <header class="header pq-header">
   <a class="brand" href="?page=home" aria-label="Pastry Quin home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a>
