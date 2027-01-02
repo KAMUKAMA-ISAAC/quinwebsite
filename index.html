@@ -261,6 +261,13 @@ body .pq-bridal .bridal-planning .bridal-enquiry-copy{font-size:13px;margin:5px 
 body .pq-bridal .bridal-planning ul{gap:5px;font-size:12px}
 body .pq-bridal .bridal-enquiry{margin:2px 0 0;min-height:46px;box-sizing:border-box}
 }
+</style><style>
+.pq-bridal-sticky{display:none}
+@media(max-width:900px){
+body .pq-bridal-sticky:not([hidden]){display:block;position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 20px max(8px,env(safe-area-inset-bottom));background:#fbf6ef;border-top:1px solid #e0d4c8}
+body .pq-bridal-sticky button{display:block;width:100%;max-width:540px;margin:auto;min-height:44px;border:1px solid #39251f;border-radius:4px;background:#39251f;color:#fffaf4;font:600 15px/1.25 "Source Sans 3",sans-serif;padding:10px 12px}
+body .pq-bridal .bridal-photo{height:max(120px,calc(100svh - var(--pq-chrome) - 190px))}
+}
 </style></head>
 <body>
 <header class="header pq-header">
@@ -438,7 +445,7 @@ body .pq-bridal .bridal-enquiry{margin:2px 0 0;min-height:46px;box-sizing:border
     </div>
   </div>
 
-  <dialog class="bridal-invitation" id="bridalInvitation" aria-labelledby="bridalInvitationTitle">
+  <div class="pq-bridal-sticky" id="bridalSticky" hidden><button type="button" aria-haspopup="dialog" aria-controls="bridalInvitation">Join the Pastry Quin Bridal Circle</button></div><dialog class="bridal-invitation" id="bridalInvitation" aria-labelledby="bridalInvitationTitle">
     <button class="bridal-invitation-close" type="button" aria-label="Close invitation">×</button>
     <div class="bridal-invitation-content" id="bridalInvitationEntry">
       <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
@@ -545,4 +552,6 @@ body .pq-bridal .bridal-enquiry{margin:2px 0 0;min-height:46px;box-sizing:border
     chrome.forEach(part => observer.observe(part));
   }
 })();
+</script><script>
+(()=>{const bar=document.getElementById('bridalSticky'),original=document.getElementById('bridalJoin'),dialog=document.getElementById('bridalInvitation'),section=document.getElementById('bridal-circle'),footer=document.querySelector('footer');if(!bar||!original||!dialog||!section||!footer)return;const mq=matchMedia('(max-width:900px)');const sync=()=>{const h=window.innerHeight;bar.hidden=!mq.matches||section.hidden||dialog.open||original.getBoundingClientRect().top<h||footer.getBoundingClientRect().top<h;};bar.querySelector('button').addEventListener('click',()=>{original.click();sync()});dialog.addEventListener('close',sync);window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();})();
 </script></body></html>
