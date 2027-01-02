@@ -200,3 +200,49 @@ if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
   previewMethods.forEach(method=>method.addEventListener("change",syncPreviewPayment));
   syncPreviewPayment();
 }
+
+
+/* Bridal Circle: a personalised invitation, followed by a bride's own WhatsApp enquiry. */
+(() => {
+  const trigger = document.getElementById("bridalJoin");
+  const dialog = document.getElementById("bridalInvitation");
+  const form = document.getElementById("bridalInvitationForm");
+  const entry = document.getElementById("bridalInvitationEntry");
+  const welcome = document.getElementById("bridalInvitationWelcome");
+  const nameField = document.getElementById("bridalFirstName");
+  const welcomeName = document.getElementById("bridalWelcomeName");
+  const welcomeTitle = document.getElementById("bridalWelcomeTitle");
+  const whatsapp = document.getElementById("bridalWhatsApp");
+  const close = dialog?.querySelector(".bridal-invitation-close");
+  if (!trigger || !dialog || !form || !entry || !welcome || !nameField || !welcomeName || !welcomeTitle || !whatsapp || !close || typeof dialog.showModal !== "function") return;
+  trigger.addEventListener("click", event => {
+    event.preventDefault();
+    entry.hidden = false;
+    welcome.hidden = true;
+    dialog.setAttribute("aria-labelledby", "bridalInvitationTitle");
+    if (!dialog.open) dialog.showModal();
+    nameField.focus();
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => trigger.focus());
+  nameField.addEventListener("input", () => nameField.setCustomValidity(""));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const firstName = nameField.value.trim();
+    if (!firstName) {
+      nameField.setCustomValidity("Please enter your first name.");
+      nameField.reportValidity();
+      return;
+    }
+    welcomeName.textContent = firstName;
+    const message = [
+      "Hello Pastry Quin, my name is " + firstName + ". I would love to be part of the Pastry Quin Bridal Circle.",
+      "", "Budget:", "Venue:", "Estimated guest number:", "Reference photo: I will attach it here."
+    ].join("\n");
+    whatsapp.href = "https://wa.me/256787915191?text=" + encodeURIComponent(message);
+    entry.hidden = true;
+    welcome.hidden = false;
+    dialog.setAttribute("aria-labelledby", "bridalWelcomeTitle");
+    welcomeTitle.focus();
+  });
+})();
