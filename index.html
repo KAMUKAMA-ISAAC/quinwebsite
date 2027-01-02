@@ -32,7 +32,7 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
 }
 @media(min-width:600px) and (max-width:900px) and (orientation:portrait){
  .pq-opening .hero-copy{max-width:720px}
- .pq-opening .opening-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .pq-opening .opening-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  body .pq-opening .opening-actions a{min-height:52px}
 }
 @media(min-width:600px) and (orientation:landscape) and (max-height:550px){
@@ -229,7 +229,7 @@ body .pq-header .menu-toggle {display:none}
   }
 }
 </style>
-</head>
+<style>body .pq-bridal #bridalInvitationForm{display:grid;text-align:left;gap:5px}body .pq-bridal #bridalInvitationForm label{font-size:13px;margin:0}body .pq-bridal #bridalInvitationForm input{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border:1px solid #d8cbb8;background:#fffdf9;color:#39251f;border-radius:3px}body .pq-bridal #bridalInvitationForm button{margin-top:8px}body .pq-bridal .bridal-welcome{padding:12px 0;gap:16px}</style></head>
 <body>
 <header class="header pq-header">
   <a class="brand" href="?page=home" aria-label="Pastry Quin home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a>
@@ -250,7 +250,7 @@ body .pq-header .menu-toggle {display:none}
   <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
 </header>
 <main>
-<section class="hero pq-opening" id="home"><div class="hero-copy"><h1>Taste <em>Royalty.</em></h1><div class="opening-actions" aria-label="Explore Pastry Quin"><a href="?page=order">Order a Cake </a><a href="?page=classes">Take a Class </a><a href="?page=bake">Bake at Home</a><a class="opening-bridal" href="?page=bridal">Pastry Quin Bridal Circle</a></div></div><div class="hero-photo"><img src="images/parvin-ntale.webp" width="1086" height="1448" fetchpriority="high" alt="Parvin Ntale in her Pastry Quin apron beside an illuminated castle cake"></div></section>
+<section class="hero pq-opening" id="home"><div class="hero-copy"><h1>Taste <em>Royalty.</em></h1><div class="opening-actions" aria-label="Explore Pastry Quin"><a href="?page=order">Order a Cake </a><a href="?page=classes">Take a Class </a><a class="opening-bridal" href="?page=bridal">Join the Pastry Quin Bridal Circle</a><a href="?page=bake">Bake at Home</a></div></div><div class="hero-photo"><img src="images/parvin-ntale.webp" width="1086" height="1448" fetchpriority="high" alt="Parvin Ntale in her Pastry Quin apron beside an illuminated castle cake"></div></section>
 <section class="section pq-gallery-showcase" aria-labelledby="pqGalleryTitle">
 <div class="gallery-social social-row" aria-label="Pastry Quin social media"><div class="social-icons"><a class="social-instagram" href="https://www.instagram.com/pastryquinug/" target="_blank" rel="noopener noreferrer" aria-label="View PASTRY QUIN on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.5" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-tiktok" href="https://www.tiktok.com/@pastryquin" target="_blank" rel="noopener noreferrer" aria-label="View PASTRY QUIN on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6.05v3.2a2.95 2.95 0 1 0 2.1 2.83V2.5h3.2c.15 2.15 1.6 3.9 4.2 4.25v.35Z"/></svg><span>TikTok</span></a></div></div>
 <div class="gallery-showcase-heading"><h2 id="pqGalleryTitle">Gallery</h2></div>
@@ -400,8 +400,8 @@ body .pq-header .menu-toggle {display:none}
             <dd>Include champagne and fireworks</dd>
           </div>
         </dl>
-        <div class="bridal-planning"><h3 class="bridal-section-label">Let’s plan your cake</h3><p class="bridal-enquiry-copy">Share your celebration details so we can recommend the ideal cake size.</p><ul><li>Budget</li><li>Reference photo</li><li>Venue</li><li>Estimated guest count</li></ul></div>
-        <a class="button dark bridal-enquiry" id="bridalJoin" aria-haspopup="dialog" aria-controls="bridalInvitation" href="https://wa.me/256787915191?text=Hello%20Pastry%20Quin%2C%20I%20would%20love%20to%20be%20part%20of%20the%20Pastry%20Quin%20Bridal%20Circle.%0A%0ABudget%3A%0AVenue%3A%0AEstimated%20guest%20number%3A%0AReference%20photo%3A%20I%20will%20attach%20it%20here." target="_blank" rel="noopener noreferrer">Join the Bridal Circle</a>
+        <div class="bridal-planning"><h3 class="bridal-section-label">Let’s plan your cake</h3><p class="bridal-enquiry-copy">Share your celebration details so we can recommend the ideal cake size.</p><ul><li>Wedding date</li><li>Estimated cake budget</li><li>Wedding venue</li><li>Estimated guest count</li></ul></div>
+        <a class="button dark bridal-enquiry" id="bridalJoin" aria-haspopup="dialog" aria-controls="bridalInvitation" href="https://wa.me/256787915191?text=Hello%20Pastry%20Quin%2C%20I%20would%20love%20to%20be%20part%20of%20the%20Pastry%20Quin%20Bridal%20Circle.%0A%0ABudget%3A%0AVenue%3A%0AEstimated%20guest%20number%3A" target="_blank" rel="noopener noreferrer">Join the Bridal Circle</a>
       </div>
     </div>
   </div>
@@ -415,14 +415,18 @@ body .pq-header .menu-toggle {display:none}
       <form id="bridalInvitationForm">
         <label for="bridalFirstName">Your first name</label>
         <input id="bridalFirstName" name="firstName" autocomplete="given-name" maxlength="60" required placeholder="First name">
-        <button type="submit" class="button dark bridal-invitation-action">Join the Bridal Circle</button>
+        <label for="bridalDate">Wedding date</label><input id="bridalDate" name="weddingDate" type="date">
+<label for="bridalBudget">Estimated cake budget (UGX)</label><input id="bridalBudget" name="budget" inputmode="numeric" placeholder="e.g. 3,000,000">
+<label for="bridalVenue">Wedding venue</label><input id="bridalVenue" name="venue" maxlength="150" placeholder="Venue or location">
+<label for="bridalGuests">Estimated guest count</label><input id="bridalGuests" name="guests" type="number" min="1" step="1" placeholder="e.g. 200">
+<button type="submit" class="button dark bridal-invitation-action">Join the Bridal Circle</button>
       </form>
     </div>
     <div class="bridal-invitation-content bridal-welcome" id="bridalInvitationWelcome" hidden>
       <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
       <p class="bridal-welcome-brand">Pastry Quin Bridal Circle</p>
       <h2 id="bridalWelcomeTitle" tabindex="-1">Welcome, <span id="bridalWelcomeName"></span>.</h2>
-      <p class="bridal-welcome-line">You are a Pastry Quin Bride.</p>
+      <p class="bridal-welcome-line">You’re officially a Pastry Quin Bride.</p>
       
       <a class="button dark bridal-invitation-action" id="bridalWhatsApp" href="https://wa.me/256787915191" target="_blank" rel="noopener noreferrer">Begin My Bridal Journey</a>
       <p class="bridal-invitation-note">Enquire via WhatsApp. Bookings are confirmed separately.</p>
@@ -498,7 +502,7 @@ body .pq-header .menu-toggle {display:none}
     <span>Designed by <a href="mailto:kamukamaisaac497@gmail.com">kamukamaisaac497@gmail.com</a></span>
   </small>
 </footer>
-<script src="script.js?v=leadership-home-20270102"></script><script>
+<script src="script.js?v=bridal-journey-20270102"></script><script>
 (() => {
   const chrome = [document.querySelector('.announcement'), document.querySelector('.header')].filter(Boolean);
   const fit = () => document.documentElement.style.setProperty('--pq-chrome', Math.ceil(chrome.reduce((height, part) => height + part.getBoundingClientRect().height, 0)) + 'px');
