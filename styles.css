@@ -2043,3 +2043,149 @@ body .pq-bridal .bridal-enquiry {
   body .pq-bridal .bridal-pricing > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   body .pq-bridal .bridal-pricing dd { text-align: left; }
 }
+
+
+/* Bridal Circle — a refined invitation, designed to feel personal rather than transactional. */
+body #bridal-circle.section {
+  padding-block: clamp(44px, 5vw, 76px) clamp(56px, 6vw, 88px);
+}
+body .pq-bridal .bridal-inner { max-width: 1120px; }
+body .pq-bridal .bridal-heading {
+  margin-bottom: clamp(32px, 4.5vw, 54px);
+}
+body .pq-bridal .bridal-composition { gap: clamp(32px, 6vw, 82px); }
+body .pq-bridal .bridal-photo {
+  aspect-ratio: 4 / 5;
+  outline: 1px solid #e0d4c8;
+  outline-offset: 6px;
+}
+body .pq-bridal .bridal-details { max-width: 520px; width: 100%; margin: 0 auto; }
+body .pq-bridal .bridal-pricing { margin: 28px 0; }
+body .pq-bridal .bridal-pricing > div { padding: 19px 0; gap: 15px; }
+body .pq-bridal .bridal-pricing dd strong { font-size: clamp(21px, 2.1vw, 26px); }
+body .pq-bridal .bridal-enquiry {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 25px;
+}
+body .pq-bridal .bridal-invitation {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(92vw, 510px);
+  max-width: calc(100% - 24px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  padding: clamp(30px, 5vw, 48px);
+  margin: auto;
+  background: #fbf8f3;
+  color: #39251f;
+  border: 1px solid #c7b3a0;
+  box-shadow: 0 22px 90px #39251f29;
+  text-align: center;
+}
+body .pq-bridal .bridal-invitation::backdrop {
+  background: #25171499;
+  backdrop-filter: blur(3px);
+}
+body .pq-bridal .bridal-invitation-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #55473d;
+  cursor: pointer;
+  font: 400 28px/1 var(--pq-sans);
+}
+body .pq-bridal .bridal-invitation-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto 22px;
+}
+body .pq-bridal .bridal-invitation-content {
+  font: 400 16px/1.65 var(--pq-sans);
+}
+body .pq-bridal .bridal-invitation-content[hidden] { display: none; }
+body .pq-bridal .bridal-invitation-content h2 {
+  font: 400 clamp(38px, 7vw, 53px)/1.08 var(--pq-serif);
+  color: #39251f;
+  letter-spacing: -.035em;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+body .pq-bridal .bridal-invitation-content p {
+  margin: 0 0 20px;
+  color: #55473d;
+}
+body .pq-bridal .bridal-invitation-content form {
+  margin: 26px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+body .pq-bridal .bridal-invitation-content form label {
+  margin: 0;
+  font: 500 14px/1.4 var(--pq-sans);
+  color: #55473d;
+}
+body .pq-bridal .bridal-invitation-content form input {
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbb9a9;
+  border-radius: 0;
+  background: #fffdf9;
+  color: #39251f;
+  font: 400 16px/1.4 var(--pq-sans);
+}
+body .pq-bridal .bridal-invitation-action {
+  width: 100%;
+  min-height: 52px;
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+body .pq-bridal .bridal-welcome {
+  border: 1px solid #d9c7b5;
+  padding: clamp(18px, 4vw, 30px);
+}
+body .pq-bridal .bridal-welcome-brand {
+  font: 500 15px/1.4 var(--pq-sans);
+  color: #806455;
+  margin-bottom: 14px;
+}
+body .pq-bridal .bridal-welcome-line {
+  font: italic 400 23px/1.25 var(--pq-serif);
+  color: #806455;
+  margin-bottom: 20px;
+}
+body .pq-bridal .bridal-welcome-copy { font-size: 15px; line-height: 1.6; }
+body .pq-bridal .bridal-invitation-content .bridal-invitation-note {
+  margin: 13px 0 0;
+  color: #806455;
+  font-size: 12px;
+  line-height: 1.5;
+}
+body .pq-bridal .bridal-invitation :focus-visible {
+  outline: 2px solid #91735f;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  body .pq-bridal .bridal-composition { gap: 32px; }
+  body .pq-bridal .bridal-photo { aspect-ratio: 5 / 6; outline-offset: 4px; }
+  body .pq-bridal .bridal-pricing > div { padding: 17px 0; }
+}
+@media (max-width: 370px) {
+  body .pq-bridal .bridal-invitation { padding: 30px 17px 20px; }
+}
