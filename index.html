@@ -81,12 +81,88 @@ body .pq-leadership .leadership-role span{display:block}
 body .pq-leadership .leadership-bio{font-size:14px;line-height:1.55;text-align:left;margin:0 0 10px;max-width:none}
 @media(max-width:480px){body .pq-leadership{padding:28px 18px}body .pq-leadership .leadership-grid{gap:18px}body .pq-leadership .leadership-bio{font-size:13px}body .pq-leadership .leadership-role{font-size:10px}}
 </style>
+<style>
+/* A balanced masthead: brand, navigation, and two clear contact actions. */
+body .pq-header {display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:clamp(16px,1.5vw,28px);padding:0 clamp(24px,3vw,58px);height:88px;min-height:88px;background:#fffdf9;border-bottom:1px solid #e8ddd4;z-index:10}
+body .pq-header .brand {flex:none;margin:0;gap:9px}
+body .pq-header .brand>img {width:54px;height:54px}
+body .pq-header .brand .brand-copy>span {font-size:clamp(25px,2.1vw,34px);letter-spacing:.045em}
+body .pq-header .brand .brand-copy>small {font-size:8px;letter-spacing:.24em}
+body .pq-header .nav {display:flex;flex:1 1 auto;margin:0;align-items:center;justify-content:center;gap:clamp(13px,1.35vw,24px);white-space:nowrap}
+body .pq-header .nav a {font:500 14px/1.25 "Source Sans 3",sans-serif;letter-spacing:0;min-height:44px;padding:0;color:#3d2922;white-space:nowrap}
+body .pq-header .nav a:after {bottom:6px;background:#99775f}
+body .pq-header .nav a[aria-current="page"] {color:#845a3d}
+body .pq-header .nav a[aria-current="page"]:after {right:0}
+body .pq-header .nav a.nav-mobile-call {display:none}
+body .pq-header .header-actions {display:flex;flex:none;align-items:center;gap:9px;margin:0}
+body .pq-header .header-actions a {min-height:43px;padding:0 17px;border-radius:3px;font:600 13px/1 "Source Sans 3",sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:none}
+body .pq-header .header-actions .header-cta {background:#39251f;border-color:#39251f;color:#fffaf4}
+body .pq-header .header-actions .header-cta:hover {background:#594036;border-color:#594036}
+body .pq-header .header-actions .header-call {background:transparent;border-color:#bba99c;color:#39251f}
+body .pq-header .header-actions .header-call:hover {background:#f4ece4;border-color:#96786a;color:#39251f}
+body .pq-header .nav a:focus-visible,body .pq-header .header-actions a:focus-visible,body .pq-header .menu-toggle:focus-visible {outline:2px solid #9b775d;outline-offset:3px}
+body .pq-header .menu-toggle {display:none}
+@media(max-width:1199px){
+ body .pq-header {height:76px;min-height:76px;padding:0 4%;gap:13px}
+ body .pq-header .brand {margin-right:auto}
+ body .pq-header .brand>img {width:49px;height:49px}
+ body .pq-header .brand .brand-copy>span {font-size:30px}
+ body .pq-header .nav {display:none;position:absolute;inset:100% 0 auto;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:10px 5% 20px;background:#fffdf9;border-top:1px solid #efe5db;border-bottom:1px solid #ded0c2;box-shadow:0 12px 22px #39251f10}
+ body .pq-header .nav.open {display:flex}
+ body .pq-header .nav a {font-size:16px;font-weight:500;min-height:49px;padding:12px 2px;border-bottom:1px solid #eee4da}
+ body .pq-header .nav a:after {display:none}
+ body .pq-header .nav a[aria-current="page"] {font-weight:600}
+ body .pq-header .menu-toggle {display:grid;place-items:center;position:relative;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;background:transparent;border:1px solid #d8c9bb;border-radius:3px;color:transparent;font-size:0;cursor:pointer}
+ body .pq-header .menu-toggle:before,body .pq-header .menu-toggle:after {content:"";position:absolute;left:50%;top:50%;width:20px;height:1.5px;background:#39251f;transition:transform .2s ease}
+ body .pq-header .menu-toggle:before {transform:translate(-50%,-4px)}
+ body .pq-header .menu-toggle:after {transform:translate(-50%,3px)}
+ body .pq-header .menu-toggle[aria-expanded="true"]:before {transform:translate(-50%,-50%) rotate(45deg)}
+ body .pq-header .menu-toggle[aria-expanded="true"]:after {transform:translate(-50%,-50%) rotate(-45deg)}
+}
+@media(max-width:650px){
+ body .pq-header {height:67px;min-height:67px;padding:0 3.5%;gap:7px}
+ body .pq-header .brand {gap:6px}
+ body .pq-header .brand>img {width:39px;height:39px}
+ body .pq-header .brand .brand-copy>span {font-size:clamp(18px,4.5vw,26px)}
+ body .pq-header .brand .brand-copy>small {font-size:7px;letter-spacing:.15em}
+ body .pq-header .header-actions {gap:0}
+ body .pq-header .header-actions .header-call {display:none}
+ body .pq-header .header-actions .header-cta {min-height:42px;padding:0 11px;font-size:12px}
+ body .pq-header .menu-toggle {width:42px;min-width:42px}
+ body .pq-header .nav {max-height:calc(100vh - 67px);max-height:calc(100dvh - 67px)}
+ body .pq-header .nav a.nav-mobile-call {display:flex}
+}
+@media(max-width:350px){
+ body .pq-header {padding:0 9px;gap:5px}
+ body .pq-header .brand {gap:4px}
+ body .pq-header .brand>img {width:31px;height:31px}
+ body .pq-header .brand .brand-copy>span {font-size:17px}
+ body .pq-header .brand .brand-copy>small {font-size:6px}
+ body .pq-header .header-actions .header-cta {padding:0 8px;font-size:11px}
+ body .pq-header .menu-toggle {width:40px;min-width:40px}
+}
+@media(prefers-reduced-motion:reduce){body .pq-header .menu-toggle:before,body .pq-header .menu-toggle:after {transition:none}}
+</style>
 </head>
 <body>
-<header class="header"><a class="brand" href="?page=home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a><nav class="nav"><a href="?page=home">Home</a><a href="?page=about">About Us</a><a href="?page=leadership">Leadership</a><a href="?page=order">Order a cake</a><a href="?page=classes">Take a class</a><a href="?page=bake">Bake at Home</a><a href="?page=contact">Contact</a></nav><div class="header-actions">
-  <a class="header-cta" href="?page=order">Order a cake</a>
-  <a class="header-call" href="tel:+256787915191">Call us</a>
-</div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<header class="header pq-header">
+  <a class="brand" href="?page=home" aria-label="Pastry Quin home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a>
+  <nav class="nav" id="primary-navigation" aria-label="Main navigation">
+    <a href="?page=home">Home</a>
+    <a href="?page=about">About Us</a>
+    <a href="?page=leadership">Leadership</a>
+    <a href="?page=bridal">Bridal Circle</a>
+    <a href="?page=classes">Take a Class</a>
+    <a href="?page=bake">Bake at Home</a>
+    <a href="?page=contact">Contact</a>
+    <a class="nav-mobile-call" href="tel:+256787915191">Call Us</a>
+  </nav>
+  <div class="header-actions">
+    <a class="header-cta" href="?page=order">Order a Cake</a>
+    <a class="header-call" href="tel:+256787915191">Call Us</a>
+  </div>
+  <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+</header>
 <main>
 <section class="hero pq-opening" id="home"><div class="hero-copy"><h1>Taste <em>Royalty.</em></h1><div class="opening-actions" aria-label="Explore Pastry Quin"><a href="?page=order">Order a Cake </a><a href="?page=classes">Take a Class </a><a href="?page=bake">Bake at Home</a><a class="opening-bridal" href="?page=bridal">Pastry Quin Bridal Circle</a></div></div><div class="hero-photo"><img src="images/parvin-ntale.webp" width="1086" height="1448" fetchpriority="high" alt="Parvin Ntale in her Pastry Quin apron beside an illuminated castle cake"></div></section>
 <section class="section pq-gallery-showcase" aria-labelledby="pqGalleryTitle">
