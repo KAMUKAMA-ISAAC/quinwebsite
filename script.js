@@ -237,7 +237,7 @@ if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
     welcomeName.textContent = firstName;
     const message = [
       "Hello Pastry Quin, my name is " + firstName + ". I would love to be part of the Pastry Quin Bridal Circle.",
-      "", "Budget:", "Venue:", "Estimated guest number:", "Reference photo: I will attach it here."
+      "", ...[["Wedding date","weddingDate"],["Estimated cake budget (UGX)","budget"],["Wedding venue","venue"],["Estimated guest count","guests"]].map(([label,key]) => label + ": " + (new FormData(form).get(key) || "Not yet decided"))
     ].join("\n");
     whatsapp.href = "https://wa.me/256787915191?text=" + encodeURIComponent(message);
     entry.hidden = true;
