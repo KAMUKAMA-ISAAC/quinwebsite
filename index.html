@@ -271,64 +271,16 @@ body .pq-bridal .bridal-photo{height:max(120px,calc(100svh - var(--pq-chrome) - 
 </style><style>
 body .pq-opening .opening-actions a.opening-bridal{outline:1px solid #c5a675;outline-offset:-5px}
 
-/* Editorial opening: a slim masthead, castle portrait, signature and four equal actions. */
-body .pq-header .header-actions .header-call {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#39251f;box-shadow:none}
-body .pq-header .header-actions .header-call:hover {background:transparent;color:#9a5354}
+/* Only the masthead contact action changes; original homepage styling stays intact. */
+body .pq-header .header-actions .header-call {display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#39251f;box-shadow:none}
 body .pq-header .header-actions .header-call svg {display:block;flex:none}
-body .pq-opening h1 {display:block;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.035em;color:#3a211b}
-body .pq-opening h1 em {color:#a34e54;font-style:italic;font-weight:400}
-body .pq-opening .opening-actions {grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px;gap:8px}
-body .pq-opening .opening-actions a {border-radius:4px;min-height:52px;padding:9px 10px;font-size:15px;line-height:1.18;box-shadow:none}
-body .pq-opening .opening-actions a.opening-bridal {background:#ead7b9;border-color:#c5a675;color:#39251f;outline:1px solid #c5a675;outline-offset:-4px}
-@media(hover:hover){body .pq-opening .opening-actions a.opening-bridal:hover{background:#594036;color:#fffaf4;border-color:#594036}}
-@media(max-width:1199px){
- body .pq-header{gap:2px;padding-inline:clamp(12px,4vw,36px)}
- body .pq-header .brand{margin-right:auto}
- body .pq-header .menu-toggle{width:44px;min-width:44px;height:44px;min-height:44px;border:0;border-radius:0;background:transparent;box-shadow:none}
- body .pq-header .menu-toggle:before,body .pq-header .menu-toggle:after{width:21px}
- body .pq-header .menu-toggle:before{transform:translate(-50%,-7px);box-shadow:0 7px 0 #39251f}
- body .pq-header .menu-toggle:after{transform:translate(-50%,7px)}
- body .pq-header .menu-toggle[aria-expanded="true"]:before{box-shadow:none;transform:translate(-50%,-50%) rotate(45deg)}
- body .pq-header .menu-toggle[aria-expanded="true"]:after{transform:translate(-50%,-50%) rotate(-45deg)}
-}
-@media(max-width:900px) and (orientation:portrait),(max-width:599px){
- body .pq-header{height:clamp(56px,8.5svh,68px);min-height:clamp(56px,8.5svh,68px);padding-block:0;background:#fbf6ef}
- body .pq-header .brand>img{width:clamp(33px,9vw,42px);height:clamp(33px,9vw,42px)}
- body .pq-header .brand .brand-copy>span{font-size:clamp(19px,5.1vw,27px);letter-spacing:.10em}
- body .pq-header .brand .brand-copy>small{display:none}
- body .hero.pq-opening{height:calc(100vh - var(--pq-chrome));height:calc(100svh - var(--pq-chrome));max-height:none;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0 0 max(13px,env(safe-area-inset-bottom,0px));background:#fbf6ef;align-items:stretch}
- body .hero.pq-opening::before{display:none}
- body .pq-opening .hero-photo{grid-row:1;max-width:none;min-height:0;height:100%;width:100%;margin:0;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.92) 90%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,rgba(0,0,0,.92) 90%,transparent 100%);background:#d4bca5}
- body .pq-opening .hero-photo::before{inset:0;width:100%;height:100%;background:url("images/parvin-ntale.webp") center/cover no-repeat;filter:blur(28px);transform:scale(1.08);opacity:.65}
- body .pq-opening .hero-photo::after{display:none}
- body .pq-opening .hero-photo img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;mask-image:none;-webkit-mask-image:none}
- body .pq-opening .hero-copy{grid-row:2;width:calc(100% - 32px);max-width:520px;margin:0 auto;padding:0;align-self:end;text-align:center}
- body .pq-opening h1{font-size:clamp(36px,11vw,62px);white-space:nowrap;margin:0 0 clamp(10px,2.2svh,22px);letter-spacing:-.045em}
- body .pq-opening .opening-actions{max-width:none;gap:7px}
- body .pq-opening .opening-actions a{min-height:clamp(43px,6.6svh,54px);padding:6px 7px;font-size:clamp(12px,3.65vw,16px);line-height:1.13}
-}
-@media(max-width:350px){body .pq-header .brand .brand-copy>span{font-size:17px;letter-spacing:.075em}body .pq-header .brand>img{width:30px;height:30px}body .pq-opening .hero-copy{width:calc(100% - 24px)}}
-@media(min-width:901px){
- body .hero.pq-opening{height:calc(100svh - var(--pq-chrome));max-height:none;min-height:0}
- body .pq-opening .hero-copy{max-width:540px;padding-right:clamp(14px,2vw,32px)}
- body .pq-opening h1{font-size:clamp(46px,5.3vw,88px);white-space:nowrap;margin-bottom:clamp(18px,3vh,30px)}
- body .pq-opening .opening-actions a{min-height:54px;font-size:clamp(13px,1.15vw,16px)}
-}
-@media(min-width:600px) and (orientation:landscape) and (max-height:550px){
- body .hero.pq-opening{height:calc(100svh - var(--pq-chrome));min-height:0;max-height:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:0 0 0 4%;gap:12px}
- body .pq-opening .hero-copy{padding:0;max-width:440px}
- body .pq-opening h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}
- body .pq-opening .opening-actions a{min-height:42px;padding:5px;font-size:12px}
- body .pq-opening .hero-photo{height:100%}
- body .pq-opening .hero-photo img{height:100%;max-height:100%}
-}
+body .pq-header .header-actions .header-call:hover {background:transparent;color:#9a5354}
 </style></head>
 <body>
 <header class="header pq-header">
   <a class="brand" href="?page=home" aria-label="Pastry Quin home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a>
   <nav class="nav" id="primary-navigation" aria-label="Main navigation">
     <a href="?page=home">Home</a>
-    <a href="?page=order">Order a Cake</a>
     <a href="?page=about">About Us</a>
     <a href="?page=leadership">Leadership</a>
     <a href="?page=bridal">Bridal Circle</a>
@@ -343,7 +295,7 @@ body .pq-opening .opening-actions a.opening-bridal {background:#ead7b9;border-co
   <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
 </header>
 <main>
-<section class="hero pq-opening" id="home"><div class="hero-copy"><h1>Taste <em>Royalty.</em></h1><div class="opening-actions" aria-label="Explore Pastry Quin"><a href="?page=order">Order a Cake</a><a class="opening-bridal" href="?page=bridal">Join the Pastry Quin Bridal Circle</a><a href="?page=classes">Take a Class</a><a href="?page=bake">Bake at Home</a></div></div><div class="hero-photo"><img src="images/parvin-ntale.webp" width="1086" height="1448" fetchpriority="high" alt="Parvin Ntale in her Pastry Quin apron beside an illuminated castle cake"></div></section>
+<section class="hero pq-opening" id="home"><div class="hero-copy"><h1>Taste <em>Royalty.</em></h1><div class="opening-actions" aria-label="Explore Pastry Quin"><a href="?page=order">Order a Cake </a><a href="?page=classes">Take a Class </a><a class="opening-bridal" href="?page=bridal">Join the Pastry Quin Bridal Circle</a><a href="?page=bake">Bake at Home</a></div></div><div class="hero-photo"><img src="images/parvin-ntale.webp" width="1086" height="1448" fetchpriority="high" alt="Parvin Ntale in her Pastry Quin apron beside an illuminated castle cake"></div></section>
 <section class="section pq-gallery-showcase" aria-labelledby="pqGalleryTitle">
 <div class="gallery-social social-row" aria-label="Pastry Quin social media"><div class="social-icons"><a class="social-instagram" href="https://www.instagram.com/pastryquinug/" target="_blank" rel="noopener noreferrer" aria-label="View PASTRY QUIN on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.5" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a><a class="social-tiktok" href="https://www.tiktok.com/@pastryquin" target="_blank" rel="noopener noreferrer" aria-label="View PASTRY QUIN on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6.05v3.2a2.95 2.95 0 1 0 2.1 2.83V2.5h3.2c.15 2.15 1.6 3.9 4.2 4.25v.35Z"/></svg><span>TikTok</span></a></div></div>
 <div class="gallery-showcase-heading"><h2 id="pqGalleryTitle">Gallery</h2></div>
