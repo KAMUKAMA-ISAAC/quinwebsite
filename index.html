@@ -171,7 +171,7 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
         <img src="images/gallery/white-tiered-cake.webp" width="900" height="1600" loading="lazy" alt="Parvin Ntale beside an elegant white wedding cake with sculptural floral details">
       </figure>
       <div class="bridal-details">
-        <p class="bridal-intro">We create introduction and wedding cakes for different budgets, with pricing based on size, design and flavour.</p>
+        <p class="bridal-intro">We create bespoke introduction and wedding cakes to suit different budgets. Each cake is priced according to its size, design and flavour.</p>
         <dl class="bridal-pricing">
           <div>
             <dt>Three-tier wedding cakes</dt>
@@ -187,10 +187,33 @@ body .pq-opening .opening-actions a:focus-visible{outline:2px solid #886b5c;outl
           </div>
         </dl>
         <p class="bridal-enquiry-copy">Kindly share your budget, reference photo, venue and estimated guest number so we can recommend the right cake size.</p>
-        <a class="button dark bridal-enquiry" href="https://wa.me/256787915191?text=Hello%20Pastry%20Quin%2C%20I%20would%20love%20to%20be%20part%20of%20the%20Pastry%20Quin%20Bridal%20Circle.%0A%0ABudget%3A%0AVenue%3A%0AEstimated%20guest%20number%3A%0AReference%20photo%3A%20I%20will%20attach%20it%20here." target="_blank" rel="noopener noreferrer">Join the Bridal Circle</a>
+        <a class="button dark bridal-enquiry" id="bridalJoin" aria-haspopup="dialog" aria-controls="bridalInvitation" href="https://wa.me/256787915191?text=Hello%20Pastry%20Quin%2C%20I%20would%20love%20to%20be%20part%20of%20the%20Pastry%20Quin%20Bridal%20Circle.%0A%0ABudget%3A%0AVenue%3A%0AEstimated%20guest%20number%3A%0AReference%20photo%3A%20I%20will%20attach%20it%20here." target="_blank" rel="noopener noreferrer">Join the Bridal Circle</a>
       </div>
     </div>
   </div>
+
+  <dialog class="bridal-invitation" id="bridalInvitation" aria-labelledby="bridalInvitationTitle">
+    <button class="bridal-invitation-close" type="button" aria-label="Close invitation">×</button>
+    <div class="bridal-invitation-content" id="bridalInvitationEntry">
+      <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
+      <h2 id="bridalInvitationTitle">Your invitation</h2>
+      <p>Not just a bride. A Pastry Quin bride.</p>
+      <form id="bridalInvitationForm">
+        <label for="bridalFirstName">Your first name</label>
+        <input id="bridalFirstName" name="firstName" autocomplete="given-name" maxlength="60" required placeholder="First name">
+        <button type="submit" class="button dark bridal-invitation-action">Personalise my invitation</button>
+      </form>
+    </div>
+    <div class="bridal-invitation-content bridal-welcome" id="bridalInvitationWelcome" hidden>
+      <img class="bridal-invitation-logo" src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="Pastry Quin" width="64" height="64">
+      <p class="bridal-welcome-brand">Pastry Quin Bridal Circle</p>
+      <h2 id="bridalWelcomeTitle" tabindex="-1">Welcome, <span id="bridalWelcomeName"></span>.</h2>
+      <p class="bridal-welcome-line">For the bride who refuses to be ordinary.</p>
+      <p class="bridal-welcome-copy">We look forward to creating a cake that feels uniquely yours. Share your wedding details with our team to begin planning your celebration.</p>
+      <a class="button dark bridal-invitation-action" id="bridalWhatsApp" href="https://wa.me/256787915191" target="_blank" rel="noopener noreferrer">Start my bridal enquiry</a>
+      <p class="bridal-invitation-note">Your enquiry opens in WhatsApp. Your cake booking is confirmed separately by our team.</p>
+    </div>
+  </dialog>
 </section>
 <section class="section" id="gallery"><div class="section-head"><div><h2>Gallery</h2></div></div><div class="gallery gallery-all"><figure><img src="images/gallery/cake-display.webp" alt="Celebration cakes on pedestals surrounded by colourful flowers" loading="lazy"></figure><figure><img src="images/gallery/christmas-cakes.webp" alt="Parvin adding finishing touches to Christmas gift and tree cakes" loading="lazy"></figure><figure><img src="images/gallery/woodland-cakes.webp" alt="Parvin beside woodland cakes with bark textures and white flowers" loading="lazy"></figure><figure><img src="images/gallery/baking-class.webp" alt="Bakers working with sponge cakes in a Pastry Quin class" loading="lazy"></figure><figure><img src="images/gallery/suitcase-cake.webp" alt="Parvin beside a tiered cake with a suitcase base and woven basket topper" loading="lazy"></figure><figure><img src="images/gallery/pink-castle-cake.webp" alt="Parvin beside a pink castle cake perched on a cloud" loading="lazy"></figure><figure><img src="images/gallery/lemon-cake.webp" alt="Parvin beside a tiered cake decorated with lemons" loading="lazy"></figure><figure><img src="images/gallery/white-tiered-cake.webp" alt="Parvin beside a tall white cake with floral details" loading="lazy"></figure><figure><img src="images/sculptural-cake.webp" alt="Sculptural ivory cake with woodland bark, moss and white flowers" loading="lazy"></figure></div></section><section class="process section" id="process"><div><h2>How to Order</h2></div><div class="steps"><article><i>01</i><h3>Share your occasion</h3><p>Share your date, guest count, inspiration and the kind of cake you're imagining.</p></article><article><i>02</i><h3>Choose your design</h3><p>We'll talk flavours, size, design and the details that make it personal.</p></article><article><i>03</i><h3>Collection or delivery</h3><p>We prepare your cake with care and confirm collection or delivery arrangements.</p></article></div></section>
 <section class="order section" id="order"><div><h2>Order a Cake</h2><div class="contact"><a href="https://wa.me/256787915191"><small>WHATSAPP</small><b>+256 787 915 191</b></a><div><small>LOCATION</small><b>Kampala, Uganda</b></div></div></div>
