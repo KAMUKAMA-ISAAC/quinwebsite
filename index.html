@@ -306,6 +306,13 @@ body #orderForm .submit:active{transform:translateY(-3px)}
 @media(prefers-reduced-motion:no-preference){main{animation:pqEnter .25s ease-out both}@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.22s}::view-transition-new(root){animation-duration:.25s}}
 @media(prefers-reduced-motion:reduce){body #orderForm input,body #orderForm select,body #orderForm textarea,body #orderForm .submit{transition:none}body #orderForm .submit:active{transform:none}}
 </style>
+<style>
+body .pq-header .header-actions .header-whatsapp{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;border:0;background:transparent;color:#39251f;box-shadow:none}
+body .pq-header .header-actions .header-whatsapp:hover{color:#9a5354}
+body .pq-opening .hero-photo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:brightness(1.12) contrast(1.01) saturate(1.08);mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 93%,transparent),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 93%,transparent),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in}
+@media(max-width:599px){body .hero.pq-opening{padding-inline:8px;gap:2px}body .pq-opening .hero-photo img{object-fit:cover;object-position:center 40%}body .pq-header .header-actions .header-whatsapp,body .pq-header .header-actions .header-call{width:40px;min-width:40px}body .pq-header .header-actions{gap:0}}
+@media(max-width:360px){body .pq-header .brand .brand-copy>span{font-size:16px}body .pq-header .brand{gap:3px}}
+</style>
 </head>
 <body>
 <header class="header pq-header">
@@ -321,6 +328,7 @@ body #orderForm .submit:active{transform:translateY(-3px)}
     <a class="nav-mobile-call" href="tel:+256787915191">Call Us</a>
   </nav>
   <div class="header-actions">
+<a class="header-whatsapp" href="https://wa.me/256787915191" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Pastry Quin" title="WhatsApp Pastry Quin"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4z"/><path d="M8.2 7.5c-.7.3-1 1.1-.6 2.2 1 2.8 3.1 4.8 5.9 5.7 1.2.4 2.2-.1 2.5-1l.2-.7-2.7-1.4-.9 1c-1.5-.6-2.6-1.7-3.2-3.2l.8-.9-1.2-2.5z"/></svg></a>
     <a class="header-call" href="tel:+256787915191" aria-label="Call Pastry Quin" title="Call Pastry Quin"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.91.7 2.82a2 2 0 0 1-.45 2.11L8.09 9.92a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.86.57 2.82.7A2 2 0 0 1 22 16.92z"/></svg></a>
   </div>
   <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
@@ -590,5 +598,5 @@ body #orderForm .submit:active{transform:translateY(-3px)}
   }
 })();
 </script><script>
-(()=>{const bar=document.getElementById('bridalSticky'),original=document.getElementById('bridalJoin'),dialog=document.getElementById('bridalInvitation'),section=document.getElementById('bridal-circle'),footer=document.querySelector('footer');if(!bar||!original||!dialog||!section||!footer)return;const mq=matchMedia('(max-width:900px)');const sync=()=>{const h=window.innerHeight;bar.hidden=!mq.matches||section.hidden||dialog.open||original.getBoundingClientRect().top<h||footer.getBoundingClientRect().top<h;};bar.querySelector('button').addEventListener('click',()=>{original.click();sync()});dialog.addEventListener('close',sync);window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();})();
+(()=>{const bar=document.getElementById('bridalSticky'),original=document.getElementById('bridalJoin'),dialog=document.getElementById('bridalInvitation'),section=document.getElementById('bridal-circle'),footer=document.querySelector('footer');if(!bar||!original||!dialog||!section||!footer)return;const mq=matchMedia('(max-width:900px)');const sync=()=>{const h=window.innerHeight;bar.hidden=!mq.matches||section.hidden||dialog.open||footer.getBoundingClientRect().top<h;};bar.querySelector('button').addEventListener('click',()=>{original.click();sync()});dialog.addEventListener('close',sync);window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();})();
 </script></body></html>
