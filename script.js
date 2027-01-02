@@ -221,7 +221,7 @@ if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
     welcome.hidden = true;
     dialog.setAttribute("aria-labelledby", "bridalInvitationTitle");
     if (!dialog.open) dialog.showModal();
-    nameField.focus();
+    document.getElementById("bridalInvitationTitle")?.focus({preventScroll:true});
   });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => trigger.focus());
@@ -243,6 +243,8 @@ if(previewMethods.length&&previewMobile&&previewCard&&previewLabel){
     entry.hidden = true;
     welcome.hidden = false;
     dialog.setAttribute("aria-labelledby", "bridalWelcomeTitle");
-    welcomeTitle.focus();
+    nameField.blur();
+    welcomeTitle.focus({preventScroll:true});
+    dialog.scrollTop = 0;
   });
 })();
