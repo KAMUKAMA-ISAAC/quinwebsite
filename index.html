@@ -65,7 +65,23 @@ body .pq-bridal .bridal-planning{padding:17px 14px;background:#f8f3eb;border:1px
 body .pq-bridal .bridal-planning .bridal-enquiry-copy{margin:0 auto 12px;font-size:14px;line-height:1.4}
 body .pq-bridal .bridal-planning ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
 body .pq-bridal .bridal-enquiry{margin-top:16px}
-</style><style>body .header .brand .brand-copy>span{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.05;white-space:nowrap}</style></head>
+</style><style>body .header .brand .brand-copy>span{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.05;white-space:nowrap}</style><style>
+body .pq-leadership{padding:36px 24px;background:#f5efe5}
+body .pq-leadership .leadership-inner{max-width:760px;margin:auto}
+body .pq-leadership #founderTitle{text-align:left;font-size:clamp(28px,4vw,42px);margin:0 0 24px}
+body .pq-leadership .leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,5vw,48px);align-items:start}
+body .pq-leadership .leadership-person{text-align:left;padding:0;background:transparent;border:0;box-shadow:none;min-width:0}
+body .pq-leadership .leadership-portrait{width:100%;max-width:200px;height:auto;aspect-ratio:4/5;margin:0 0 14px;border-radius:0;overflow:hidden;position:relative;background:#e6ded1}
+body .pq-leadership .leadership-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1)}
+body .pq-leadership .leadership-awaiting{height:100%;display:grid;place-items:center;font:600 36px "Cormorant Garamond",serif;color:#897b69}
+body .pq-leadership .leadership-placeholder{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;padding:6px;background:#e6ded1;color:#514438}
+body .pq-leadership .leadership-person h3{font-size:clamp(19px,3vw,26px);margin:0 0 5px;text-align:left}
+body .pq-leadership .leadership-role{font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:left;line-height:1.5;margin:0 0 12px;color:#80664e}
+body .pq-leadership .leadership-role span{display:block}
+body .pq-leadership .leadership-bio{font-size:14px;line-height:1.55;text-align:left;margin:0 0 10px;max-width:none}
+@media(max-width:480px){body .pq-leadership{padding:28px 18px}body .pq-leadership .leadership-grid{gap:18px}body .pq-leadership .leadership-bio{font-size:13px}body .pq-leadership .leadership-role{font-size:10px}}
+</style>
+</head>
 <body>
 <header class="header"><a class="brand" href="?page=home"><img src="https://raw.githubusercontent.com/KAMUKAMA-ISAAC/pastry-app/main/frontend/public/pq-icon-192.png" alt="PASTRY QUIN official logo"><span class="brand-copy"><span>PASTRY QUIN</span><small>TASTE ROYALTY</small></span></a><nav class="nav"><a href="?page=home">Home</a><a href="?page=about">About Us</a><a href="?page=order">Order a cake</a><a href="?page=classes">Take a class</a><a href="?page=bake">Bake at Home</a><a href="?page=contact">Contact</a></nav><div class="header-actions">
   <a class="header-cta" href="?page=order">Order a cake</a>
@@ -163,7 +179,7 @@ body .pq-bridal .bridal-enquiry{margin-top:16px}
 </section>
 <section class="section pq-leadership" id="founder-story" aria-labelledby="founderTitle">
   <div class="leadership-inner">
-    <h2 id="founderTitle">Our Leadership</h2>
+    <h2 id="founderTitle">Company Leadership</h2>
     <div class="leadership-grid">
       <article class="leadership-person">
         <figure class="leadership-portrait">
@@ -179,7 +195,7 @@ body .pq-bridal .bridal-enquiry{margin-top:16px}
       </article>
       <article class="leadership-person">
         <figure class="leadership-portrait">
-          <img src="images/founder-parvin-ntale.webp" width="781" height="1080" loading="lazy" alt="Temporary portrait of Parvin Ntale, pending Angel's official portrait">
+          <div class="leadership-awaiting" aria-label="Angel’s official portrait pending">AM</div>
           <figcaption class="leadership-placeholder">Portrait to be updated</figcaption>
         </figure>
         <h3>Angel</h3>
